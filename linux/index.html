@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Command Line: a course for Kubuntu</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="index.html">Linux Command Line</a>
+  <a href="reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">A twelve-lesson course · Kubuntu 26.04 · bash</p>
+  <h1>Linux Command Line</h1>
+  <p class="lede">From "I've barely typed a command" to using the terminal fluently for everyday work on your own Kubuntu machine.</p>
+  <p class="mission">The mission: be at home in Konsole. Manage files, install and update software, find anything, fix "Permission denied", and look after your system, all without reaching for the mouse. (<a href="MISSION.md">MISSION.md</a>)</p>
+</header>
+
+<main>
+
+<h2>How to use this course</h2>
+<ol>
+  <li><strong>One lesson per sitting.</strong> Each takes 15–25 minutes and gives you one concrete new ability.</li>
+  <li><strong>Keep Konsole open beside the browser</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>) and actually type every "Try it" step. Reading isn't learning; typing is.</li>
+  <li><strong>Do the practice from memory.</strong> Every lesson after the first starts with a warm-up from earlier lessons. That spacing is deliberate: struggling to recall something is what makes it stick.</li>
+  <li><strong>Practise in <code>~/playground</code></strong>, your own copy of <code>practice/sandbox</code>, made in Lesson 3. Break it freely and re-copy it whenever you like.</li>
+  <li><strong>Ask questions.</strong> Your teacher is Claude: open Claude Code in this folder and ask anything that's unclear.</li>
+</ol>
+
+<h2>Lessons</h2>
+
+<ol class="lessons">
+  <li><a href="lessons/0001-your-first-commands.html">Your first commands</a><span class="status" data-status-for="0001-your-first-commands"></span><span class="desc">Konsole, the prompt, the shape of a command · <code>pwd ls whoami date echo clear</code></span></li>
+  <li><a href="lessons/0002-moving-around.html">Moving around</a><span class="status" data-status-for="0002-moving-around"></span><span class="desc">The file tree, absolute and relative paths, Tab completion · <code>cd ls -lah</code></span></li>
+  <li><a href="lessons/0003-files-and-directories.html">Files and directories</a><span class="status" data-status-for="0003-files-and-directories"></span><span class="desc">Create, copy, move, rename, delete, wildcards · <code>mkdir touch cp mv rm</code></span></li>
+  <li><a href="lessons/0004-reading-and-editing-files.html">Reading and editing files</a><span class="status" data-status-for="0004-reading-and-editing-files"></span><span class="desc">Viewers for every situation, plus the nano editor · <code>cat less head tail wc file nano</code></span></li>
+  <li><a href="lessons/0005-getting-help.html">Getting help</a><span class="status" data-status-for="0005-getting-help"></span><span class="desc">Look anything up yourself · <code>--help man type help which tldr</code></span></li>
+  <li><a href="lessons/0006-pipes-and-redirection.html">Pipes and redirection</a><span class="status" data-status-for="0006-pipes-and-redirection"></span><span class="desc">Into files, between commands · <code>&gt; &gt;&gt; 2&gt; | sort uniq cut</code></span></li>
+  <li><a href="lessons/0007-finding-things.html">Finding things</a><span class="status" data-status-for="0007-finding-things"></span><span class="desc">Text inside files, and the files themselves · <code>grep find locate</code></span></li>
+  <li><a href="lessons/0008-permissions-and-sudo.html">Permissions and sudo</a><span class="status" data-status-for="0008-permissions-and-sudo"></span><span class="desc">rwx, running scripts, root and when to use it · <code>chmod chown sudo id</code></span></li>
+  <li><a href="lessons/0009-installing-software.html">Installing software</a><span class="status" data-status-for="0009-installing-software"></span><span class="desc">Update, search, install, remove · <code>apt snap</code></span></li>
+  <li><a href="lessons/0010-processes-and-system.html">Processes and system health</a><span class="status" data-status-for="0010-processes-and-system"></span><span class="desc">What's running, stopping it, jobs, disk and memory · <code>ps htop kill jobs df du free</code></span></li>
+  <li><a href="lessons/0011-shell-productivity.html">Shell productivity</a><span class="status" data-status-for="0011-shell-productivity"></span><span class="desc">History search, shortcuts, variables, aliases, chaining · <code>Ctrl+R !! alias .bashrc &amp;&amp;</code></span></li>
+  <li><a href="lessons/0012-archives-and-networking.html">Archives, downloads and networking</a><span class="status" data-status-for="0012-archives-and-networking"></span><span class="desc">Backups, downloads, connectivity checks · <code>tar zip wget curl ping ip ssh</code></span></li>
+</ol>
+
+<h2>Reference</h2>
+<ul>
+  <li><a href="reference/commands-cheatsheet.html">Cheat sheet: the most-used commands</a>. Prints on two pages; keep it next to your keyboard.</li>
+  <li><a href="reference/glossary.html">Glossary</a>: every term the course uses, defined once.</li>
+</ul>
+
+<h2>Beyond this course</h2>
+<ul>
+  <li>Read: <a href="https://linuxcommand.org/tlcl.php"><em>The Linux Command Line</em></a> by William Shotts (free).</li>
+  <li>Play: <a href="https://overthewire.org/wargames/bandit/">OverTheWire: Bandit</a>, a terminal puzzle game.</li>
+  <li>Ask: <a href="https://askubuntu.com/">Ask Ubuntu</a>, <a href="https://www.reddit.com/r/linux4noobs/">r/linux4noobs</a>, <a href="https://discuss.kde.org/">KDE Discuss</a>. Full list in <a href="RESOURCES.md">RESOURCES.md</a>.</li>
+</ul>
+
+</main>
+
+<script src="assets/course.js"></script>
+</body>
+</html>

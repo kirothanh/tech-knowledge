@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · Shell productivity | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 11 of 12 · about 25 minutes</p>
+  <h1>Shell productivity</h1>
+  <p class="lede">History search, line-editing shortcuts, variables, aliases and command chaining: the habits that make people look fast in a terminal.</p>
+  <p class="mission">Mission link: "fluent" doesn't mean knowing more commands. It means less typing. These shortcuts remove most of the friction you still feel.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Show how full your disks are, in human-readable sizes.</p>
+  <ul class="accept"><li>df -h</li></ul>
+  <p class="hint">Hint: disk free.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Search for <code>TODO</code> recursively in the current folder, with line numbers.</p>
+  <ul class="accept"><li>grep -rn TODO .</li><li>grep -rn TODO</li><li>grep -Rn TODO .</li><li>grep -nr TODO .</li></ul>
+  <p class="hint">Hint: grep with two options: recursive and numbers.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Start <code>sleep 100</code> in the background.</p>
+  <ul class="accept"><li>sleep 100 &amp;</li></ul>
+  <p class="hint">Hint: one character at the end.</p>
+</div>
+
+<h2>1. History: never retype</h2>
+
+<table>
+  <tr><th>Keys / command</th><th>Does</th></tr>
+  <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Step through previous commands.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td><strong>Reverse search</strong>: type part of an old command and it appears. <kbd>Ctrl</kbd>+<kbd>R</kbd> again for older matches, <kbd>Enter</kbd> to run, <kbd>→</kbd> to edit first, <kbd>Ctrl</kbd>+<kbd>G</kbd> to cancel.</td></tr>
+  <tr><td><code>history</code></td><td>Numbered list of past commands. <code>history | grep apt</code> finds them.</td></tr>
+  <tr><td><code>!!</code></td><td>The whole previous command (<code>sudo !!</code>).</td></tr>
+  <tr><td><code>!42</code></td><td>Run command number 42 from <code>history</code>.</td></tr>
+  <tr><td><code>!$</code> or <kbd>Alt</kbd>+<kbd>.</kbd></td><td>The last argument of the previous command: <code>mkdir new-folder</code> then <code>cd !$</code>.</td></tr>
+</table>
+
+<h2>2. Edit the line without the arrow keys</h2>
+
+<table>
+  <tr><th>Keys</th><th>Does</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Jump to the start / <strong>e</strong>nd of the line</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>B</kbd> / <kbd>Alt</kbd>+<kbd>F</kbd></td><td>Move one word <strong>b</strong>ack / <strong>f</strong>orward</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Delete the word before the cursor</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>U</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Cut everything before / after the cursor</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Paste ("<strong>y</strong>ank") what you just cut</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Clear the screen</td></tr>
+</table>
+
+<div class="callout warn">
+  <span class="label">Copy and paste in Konsole</span>
+  <p><kbd>Ctrl</kbd>+<kbd>C</kbd> means "interrupt" in a terminal, so Konsole uses <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> to copy and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> to paste. Also on Linux: select text with the mouse, then middle-click to paste it.</p>
+</div>
+
+<h2>3. Variables</h2>
+
+<p>The shell keeps named values called <strong>variables</strong>. Read one by putting <code>$</code> in front (<a href="https://linuxcommand.org/lc3_lts0080.php">LinuxCommand: Expansion</a>):</p>
+
+<pre><code><span class="p">$ </span>echo $HOME
+<span class="o">/home/you</span>
+<span class="p">$ </span>echo $USER
+<span class="p">$ </span>echo $PATH
+<span class="o">/usr/local/bin:/usr/bin:/bin:/usr/games:...</span></code></pre>
+
+<p><code>PATH</code> is the list of folders the shell searches when you type a command name. That's why <code>ls</code> works (it's in <code>/usr/bin</code>) but your script needed <code>./hello.sh</code>: the current folder isn't in <code>PATH</code>.</p>
+
+<p>Create your own with <code>name=value</code>, with <strong>no spaces around <code>=</code></strong>: <code>project=~/playground</code>, then <code>cd $project</code>. <code>export name=value</code> also passes it on to programs you start.</p>
+
+<h2>4. Aliases and <code>~/.bashrc</code></h2>
+
+<p>An <strong>alias</strong> is a nickname for a longer command:</p>
+<pre><code><span class="p">$ </span>alias update='sudo apt update &amp;&amp; sudo apt upgrade'
+<span class="p">$ </span>update</code></pre>
+
+<p>Aliases typed in the terminal disappear when you close it. To keep them, add the line to <code>~/.bashrc</code>, a script bash runs every time it starts, then reload it with <code>source ~/.bashrc</code>. Your Kubuntu's <code>.bashrc</code> already defines some: try <code>ll</code>, which is <code>ls -alF</code>. Type <code>alias</code> to see them all.</p>
+
+<h2>5. Chaining commands</h2>
+
+<table>
+  <tr><th>Syntax</th><th>Runs the second command…</th><th>Example</th></tr>
+  <tr><td><code>a ; b</code></td><td>always</td><td><code>cd /tmp ; ls</code></td></tr>
+  <tr><td><code>a &amp;&amp; b</code></td><td>only if <code>a</code> succeeded</td><td><code>mkdir new &amp;&amp; cd new</code></td></tr>
+  <tr><td><code>a || b</code></td><td>only if <code>a</code> failed</td><td><code>cd backup || echo "no backup folder"</code></td></tr>
+</table>
+
+<p class="note">How does the shell know if a command "succeeded"? Every command returns an <em>exit status</em>: 0 = success, anything else = failure. See it with <code>echo $?</code> right after a command.</p>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>History: run <code>history | tail</code>. Then press <kbd>Ctrl</kbd>+<kbd>R</kbd>, type <code>grep</code>, and press <kbd>Ctrl</kbd>+<kbd>R</kbd> again to cycle through your past grep commands. Press <kbd>Enter</kbd> to run one.</li>
+  <li>Line editing: type <code>echo this is a long line with a typo at the start</code> but don't press Enter. Press <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>W</kbd> a few times, then <kbd>Ctrl</kbd>+<kbd>U</kbd> to clear it all.</li>
+  <li>Reuse arguments:
+<pre><code><span class="p">$ </span>mkdir -p ~/playground/lesson11
+<span class="p">$ </span>cd !$
+<span class="p">$ </span>pwd</code></pre></li>
+  <li>Variables and PATH:
+<pre><code><span class="p">$ </span>echo "Hi $USER, your home is $HOME"
+<span class="p">$ </span>echo $PATH | tr ':' '\n'     <span class="c"># one folder per line</span>
+<span class="p">$ </span>pg=~/playground
+<span class="p">$ </span>cd $pg &amp;&amp; ls</code></pre></li>
+  <li>Make a permanent alias. Open your config, add one line at the very end, save and exit:
+<pre><code><span class="p">$ </span>nano ~/.bashrc
+<span class="c"># add this line at the bottom:</span>
+alias update='sudo apt update &amp;&amp; sudo apt upgrade'
+<span class="p">$ </span>source ~/.bashrc
+<span class="p">$ </span>type update</code></pre>
+    Open a brand-new Konsole tab: <code>update</code> still works there.</li>
+  <li>Exit codes and chaining:
+<pre><code><span class="p">$ </span>ls /nope ; echo "exit status: $?"
+<span class="p">$ </span>ls /nope &amp;&amp; echo "you won't see this"
+<span class="p">$ </span>ls /nope || echo "ls failed, so this runs"</code></pre></li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Run the previous command again (without the arrow keys).</p>
+  <ul class="accept"><li>!!</li></ul>
+  <p class="hint">Hint: two exclamation marks.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Show your list of past commands, filtered to those containing <code>apt</code>.</p>
+  <ul class="accept"><li>history | grep apt</li></ul>
+  <p class="hint">Hint: history piped into grep.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Print the list of folders the shell searches for commands.</p>
+  <ul class="accept"><li>echo $PATH</li><li>printenv PATH</li></ul>
+  <p class="hint">Hint: echo a variable; its name is four capital letters.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Create an alias <code>ll</code> for <code>ls -alF</code>.</p>
+  <ul class="accept"><li>alias ll='ls -alF'</li><li>alias ll="ls -alF"</li><li>alias ll='ls -laF'</li><li>alias ll='ls -lFa'</li></ul>
+  <p class="hint">Hint: alias name='command' with no spaces around =.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Reload <code>~/.bashrc</code> in the current terminal.</p>
+  <ul class="accept"><li>source ~/.bashrc</li><li>. ~/.bashrc</li><li>source .bashrc</li><li>source $HOME/.bashrc</li></ul>
+  <p class="hint">Hint: the command that runs a file in the current shell.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Create the folder <code>project</code> and, only if that worked, move into it.</p>
+  <ul class="accept"><li>mkdir project &amp;&amp; cd project</li><li>mkdir -p project &amp;&amp; cd project</li><li>mkdir project &amp;&amp; cd !$</li></ul>
+  <p class="hint">Hint: two commands joined by "and".</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. What does <kbd>Ctrl</kbd>+<kbd>R</kbd> do at the bash prompt?</p>
+  <div class="options">
+    <button>Reloads the bash configuration</button>
+    <button>Repeats the last command again</button>
+    <button>Restarts the terminal session</button>
+    <button data-correct>Searches back through history</button>
+  </div>
+  <p class="why">Reverse-i-search: type any part of an old command to find it. Probably the single most useful shortcut in bash.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. You made an alias, closed Konsole, and now it's gone. Why?</p>
+  <div class="options">
+    <button>Aliases expire after one hour</button>
+    <button data-correct>It was never saved in .bashrc</button>
+    <button>Aliases need sudo to be kept</button>
+    <button>Konsole deletes all of them</button>
+  </div>
+  <p class="why">Anything typed at the prompt lives only in that shell. <code>~/.bashrc</code> runs at every start, so aliases written there come back every time.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. In <code>cd backup || mkdir backup</code>, when does <code>mkdir</code> run?</p>
+  <div class="options">
+    <button>Every time, after cd finishes</button>
+    <button>Only if cd worked correctly</button>
+    <button data-correct>Only if the cd command failed</button>
+    <button>Never; || is a syntax error</button>
+  </div>
+  <p class="why"><code>||</code> runs the right side only when the left side fails (non-zero exit status). <code>&amp;&amp;</code> is the opposite.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0011-shell-productivity">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> MIT's <a href="https://missing.csail.mit.edu/2020/command-line/">Missing Semester: Command-line Environment</a>, covering job control, aliases and dotfiles (files like <code>.bashrc</code>). For variables and the <code>$</code> rules, William Shotts, <a href="https://linuxcommand.org/lc3_lts0080.php">LinuxCommand.org: Expansion</a>.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Look at your own <code>history</code> and ask Claude: "which of these commands do I type so often that they deserve an alias?"</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0010-processes-and-system.html">← Lesson 10: Processes and system health</a>
+  <a href="0012-archives-and-networking.html">Lesson 12: Archives, downloads and networking →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

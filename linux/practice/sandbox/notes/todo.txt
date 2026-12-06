@@ -1,0 +1,3 @@
+- Finish Lesson 4
+- TODO: learn how to use nano
+- Update the system with apt

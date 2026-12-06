@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · Reading and editing files | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 4 of 12 · about 20 minutes</p>
+  <h1>Reading and editing files</h1>
+  <p class="lede">Look inside any text file (short, long, or still growing) and make a quick edit without leaving the terminal.</p>
+  <p class="mission">Mission link: on Linux almost all configuration and logs are plain text. Reading and editing text files is how you fix and tune your system.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Create an empty file called <code>test.txt</code>.</p>
+  <ul class="accept"><li>touch test.txt</li></ul>
+  <p class="hint">Hint: the command that "touches" a file into existence.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Go to your home directory.</p>
+  <ul class="accept"><li>cd</li><li>cd ~</li><li>cd $HOME</li></ul>
+  <p class="hint">Hint: the shortest answer is two letters.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Move <code>photo.jpg</code> into the folder <code>Pictures</code>.</p>
+  <ul class="accept"><li>mv photo.jpg Pictures</li><li>mv photo.jpg Pictures/</li><li>mv -i photo.jpg Pictures</li></ul>
+  <p class="hint">Hint: if the destination is a folder, the file goes inside it.</p>
+</div>
+
+<h2>Pick the right viewer</h2>
+
+<table>
+  <tr><th>Command</th><th>Use it when</th></tr>
+  <tr><td><code>cat file</code></td><td>The file is short. Prints it all at once.</td></tr>
+  <tr><td><code>less file</code></td><td>The file is long. Opens a scrollable viewer (keys below).</td></tr>
+  <tr><td><code>head file</code></td><td>You only want the start (first 10 lines; <code>-n 5</code> for 5).</td></tr>
+  <tr><td><code>tail file</code></td><td>You only want the end (last 10 lines; <code>-n 20</code> for 20).</td></tr>
+  <tr><td><code>tail -f file</code></td><td>The file is growing, like a log. <strong>F</strong>ollows new lines live. Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</td></tr>
+  <tr><td><code>wc -l file</code></td><td>You want to count lines (<code>-w</code> words, <code>-c</code> bytes).</td></tr>
+  <tr><td><code>file thing</code></td><td>You don't know what a file <em>is</em>. It checks the content, not the extension.</td></tr>
+</table>
+
+<h3>Moving around inside <code>less</code></h3>
+
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>Space</kbd> / <kbd>b</kbd></td><td>Page down / page back</td></tr>
+  <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>One line</td></tr>
+  <tr><td><kbd>g</kbd> / <kbd>G</kbd></td><td>Jump to start / end</td></tr>
+  <tr><td><kbd>/</kbd><code>word</code> <kbd>Enter</kbd></td><td>Search forward; <kbd>n</kbd> = next match, <kbd>N</kbd> = previous</td></tr>
+  <tr><td><kbd>q</kbd></td><td><strong>Q</strong>uit</td></tr>
+</table>
+
+<p class="note">These same keys work in <code>man</code> pages (Lesson 5), because <code>man</code> uses <code>less</code> to display them. Learn once, use twice.</p>
+
+<h2>Editing with nano</h2>
+
+<p><strong>nano</strong> is a small editor that runs inside the terminal and is installed on every Ubuntu system. Open a file with <code>nano filename</code> (if it doesn't exist, nano creates it when you save).</p>
+
+<p>The bottom two lines of nano list its shortcuts. <code>^</code> means <kbd>Ctrl</kbd> and <code>M-</code> means <kbd>Alt</kbd>. The ones you need:</p>
+
+<table>
+  <tr><th>Keys</th><th>Action</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd>, then <kbd>Enter</kbd></td><td>Save ("write <strong>O</strong>ut")</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>X</kbd></td><td>Exit (asks to save if you changed something)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Search ("<strong>W</strong>here is")</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd> / <kbd>Ctrl</kbd>+<kbd>U</kbd></td><td>Cut the whole line / paste it</td></tr>
+</table>
+
+<div class="callout tip">
+  <span class="label">GUI editor from the terminal</span>
+  <p>Kubuntu's graphical editor is <strong>Kate</strong>. Run <code>kate notes/todo.txt &amp;</code> to open a file in it. The <code>&amp;</code> keeps your terminal free (more in Lesson 10). Use nano when you're already in the terminal, or on a machine with no desktop.</p>
+</div>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Go to your playground (from Lesson 3) and read a short file:
+<pre><code><span class="p">$ </span>cd ~/playground
+<span class="p">$ </span>cat fruits.txt</code></pre></li>
+  <li>Open the log in <code>less</code>. Press <kbd>Space</kbd> to page, then type <code>/ERROR</code> <kbd>Enter</kbd>, press <kbd>n</kbd> a few times, then <kbd>q</kbd>:
+<pre><code><span class="p">$ </span>less server.log</code></pre></li>
+  <li>Peek at the edges and count:
+<pre><code><span class="p">$ </span>head -n 5 server.log
+<span class="p">$ </span>tail -n 3 server.log
+<span class="p">$ </span>wc -l server.log
+<span class="o">40 server.log</span></code></pre></li>
+  <li>See that <code>file</code> ignores names:
+<pre><code><span class="p">$ </span>file server.log
+<span class="p">$ </span>file photos/cat.png      <span class="c"># or photos/png/cat.png if you moved it</span>
+<span class="o">photos/cat.png: empty</span></code></pre>
+    It's called <code>.png</code> but it's actually an empty file. On Linux, extensions are just part of the name.</li>
+  <li>Edit with nano. Add a line, save with <kbd>Ctrl</kbd>+<kbd>O</kbd> <kbd>Enter</kbd>, exit with <kbd>Ctrl</kbd>+<kbd>X</kbd>, then check:
+<pre><code><span class="p">$ </span>nano notes/todo.txt
+<span class="p">$ </span>cat notes/todo.txt</code></pre></li>
+  <li>Watch a file grow. In one Konsole tab run <code>tail -f server.log</code>. Open a second tab (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>) and add a line: <code>echo "2026-12-06 10:00:00 [ERROR] Test" &gt;&gt; ~/playground/server.log</code>. Switch back: the line appeared. (You'll learn <code>&gt;&gt;</code> properly in Lesson 6.) Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Show the first 10 lines of <code>server.log</code>.</p>
+  <ul class="accept"><li>head server.log</li><li>head -n 10 server.log</li><li>head -10 server.log</li><li>head -n10 server.log</li></ul>
+  <p class="hint">Hint: the opposite of tail. 10 lines is its default.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Show the last 20 lines of <code>server.log</code>.</p>
+  <ul class="accept"><li>tail -n 20 server.log</li><li>tail -20 server.log</li><li>tail -n20 server.log</li></ul>
+  <p class="hint">Hint: <code>tail</code> with <code>-n</code> and a number.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Count the lines in <code>server.log</code>.</p>
+  <ul class="accept"><li>wc -l server.log</li><li>wc -l &lt; server.log</li></ul>
+  <p class="hint">Hint: "word count", with the option for lines.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Open <code>server.log</code> in a scrollable viewer.</p>
+  <ul class="accept"><li>less server.log</li><li>more server.log</li></ul>
+  <p class="hint">Hint: "less is more".</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Follow <code>server.log</code> live as new lines are written.</p>
+  <ul class="accept"><li>tail -f server.log</li><li>tail -F server.log</li><li>less +F server.log</li></ul>
+  <p class="hint">Hint: <code>tail</code> with the option for <strong>f</strong>ollow.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Open <code>notes/todo.txt</code> in the terminal editor.</p>
+  <ul class="accept"><li>nano notes/todo.txt</li></ul>
+  <p class="hint">Hint: a four-letter editor whose name sounds tiny.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. You're reading a file in <code>less</code>. How do you get out?</p>
+  <div class="options">
+    <button>Press Esc</button>
+    <button>Press x</button>
+    <button data-correct>Press q</button>
+    <button>Press e</button>
+  </div>
+  <p class="why"><kbd>q</kbd> quits <code>less</code>, and also <code>man</code>, <code>top</code> and many other full-screen tools.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. In nano's help bar you see <code>^O Write Out</code>. What do you press?</p>
+  <div class="options">
+    <button>Shift and O</button>
+    <button data-correct>Ctrl and O</button>
+    <button>Alt and O</button>
+    <button>Super and O</button>
+  </div>
+  <p class="why"><code>^</code> means <kbd>Ctrl</kbd>. <code>M-</code> would mean <kbd>Alt</kbd> ("Meta").</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. <code>file photo.jpg</code> prints <code>ASCII text</code>. What does that tell you?</p>
+  <div class="options">
+    <button>The image file is corrupted</button>
+    <button>The file needs another name</button>
+    <button>The command needs sudo to work</button>
+    <button data-correct>It holds text, not an image</button>
+  </div>
+  <p class="why"><code>file</code> looks at the bytes inside. Names and extensions are just labels on Linux. They don't decide what a file is.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0004-reading-and-editing-files">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> William Shotts, <a href="https://linuxcommand.org/lc3_lts0030.php">LinuxCommand.org: Looking Around</a> (covers <code>ls</code>, <code>less</code> and <code>file</code>). For nano, the built-in help is the best reference: press <kbd>Ctrl</kbd>+<kbd>G</kbd> inside nano.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Open a real system file read-only, like <code>less /etc/os-release</code> or <code>less /etc/fstab</code>, and ask Claude to explain what each line means.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0003-files-and-directories.html">← Lesson 3: Files and directories</a>
+  <a href="0005-getting-help.html">Lesson 5: Getting help →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

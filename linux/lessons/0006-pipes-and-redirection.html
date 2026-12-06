@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 · Pipes and redirection | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 6 of 12 · about 25 minutes</p>
+  <h1>Pipes and redirection</h1>
+  <p class="lede">Send a command's output into a file, or into another command. This is where the terminal starts beating the mouse.</p>
+  <p class="mission">Mission link: small commands joined with <code>|</code> answer questions no GUI has a button for, like "which fruit appears most often?" in one line.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Open the manual for <code>sort</code>.</p>
+  <ul class="accept"><li>man sort</li></ul>
+  <p class="hint">Hint: Lesson 5.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Count the lines in <code>fruits.txt</code>.</p>
+  <ul class="accept"><li>wc -l fruits.txt</li></ul>
+  <p class="hint">Hint: word count, lines option.</p>
+</div>
+
+<h2>Three streams</h2>
+
+<p>Every command has three standard streams (<a href="https://linuxcommand.org/lc3_lts0070.php">LinuxCommand: I/O Redirection</a>):</p>
+
+<table>
+  <tr><th>Stream</th><th>Number</th><th>Normally</th></tr>
+  <tr><td><strong>stdin</strong> (standard input)</td><td>0</td><td>your keyboard</td></tr>
+  <tr><td><strong>stdout</strong> (standard output)</td><td>1</td><td>the screen: normal results</td></tr>
+  <tr><td><strong>stderr</strong> (standard error)</td><td>2</td><td>the screen: error messages</td></tr>
+</table>
+
+<p>Redirection changes where those streams go.</p>
+
+<h2>Redirection: to and from files</h2>
+
+<table>
+  <tr><th>Syntax</th><th>Meaning</th></tr>
+  <tr><td><code>cmd &gt; file</code></td><td>Write stdout to <code>file</code>. <strong>Replaces</strong> the file's contents.</td></tr>
+  <tr><td><code>cmd &gt;&gt; file</code></td><td>Append stdout to the end of <code>file</code>.</td></tr>
+  <tr><td><code>cmd &lt; file</code></td><td>Read stdin from <code>file</code>.</td></tr>
+  <tr><td><code>cmd 2&gt; file</code></td><td>Write only the <em>errors</em> to <code>file</code>.</td></tr>
+  <tr><td><code>cmd &amp;&gt; file</code></td><td>Write output <em>and</em> errors to <code>file</code> (same as <code>&gt; file 2&gt;&amp;1</code>).</td></tr>
+  <tr><td><code>cmd 2&gt; /dev/null</code></td><td>Throw errors away. <code>/dev/null</code> is a black hole that discards whatever you write to it.</td></tr>
+</table>
+
+<div class="callout danger">
+  <span class="label">&gt; overwrites without asking</span>
+  <p><code>sort notes.txt &gt; notes.txt</code> <em>empties</em> <code>notes.txt</code>: the shell truncates the file before <code>sort</code> even reads it. Never redirect into the file you're reading from. Write to a new name, then <code>mv</code> it.</p>
+</div>
+
+<h2>Pipes: command into command</h2>
+
+<p>The pipe <code>|</code> connects one command's stdout to the next command's stdin:</p>
+
+<pre><code><span class="p">$ </span>ls /usr/bin | wc -l        <span class="c"># how many programs are installed?</span>
+<span class="p">$ </span>ls -l /etc | less         <span class="c"># scroll a long listing</span></code></pre>
+
+<p>Commands that read input, change it, and pass it on are called <strong>filters</strong>. The core set:</p>
+
+<table>
+  <tr><th>Filter</th><th>Does</th></tr>
+  <tr><td><code>sort</code></td><td>Sort lines. <code>-n</code> numerically, <code>-r</code> reverse, <code>-h</code> human sizes (2K &lt; 1M).</td></tr>
+  <tr><td><code>uniq</code></td><td>Remove <em>adjacent</em> duplicate lines (so sort first!). <code>-c</code> counts them.</td></tr>
+  <tr><td><code>wc -l</code></td><td>Count lines.</td></tr>
+  <tr><td><code>head</code> / <code>tail</code></td><td>Keep the first / last lines.</td></tr>
+  <tr><td><code>cut -d, -f2</code></td><td>Keep field 2, with fields separated by <code>,</code> (<strong>d</strong>elimiter).</td></tr>
+  <tr><td><code>grep word</code></td><td>Keep only lines containing <em>word</em>. Full lesson next time.</td></tr>
+</table>
+
+<p class="note">"Write programs that do one thing and do it well … that work together … that handle text streams." That's the Unix philosophy, and pipes are how it works. See MIT's <a href="https://missing.csail.mit.edu/2020/data-wrangling/">Missing Semester: Data Wrangling</a>.</p>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Create, overwrite, and append:
+<pre><code><span class="p">$ </span>cd ~/playground
+<span class="p">$ </span>echo "first line" &gt; test.txt
+<span class="p">$ </span>echo "second line" &gt;&gt; test.txt
+<span class="p">$ </span>cat test.txt
+<span class="p">$ </span>echo "oops" &gt; test.txt
+<span class="p">$ </span>cat test.txt                <span class="c"># only "oops" is left</span></code></pre></li>
+  <li>Separate output from errors:
+<pre><code><span class="p">$ </span>ls fruits.txt nothing-here
+<span class="p">$ </span>ls fruits.txt nothing-here 2&gt; errors.txt
+<span class="p">$ </span>cat errors.txt
+<span class="p">$ </span>ls fruits.txt nothing-here 2&gt; /dev/null</code></pre></li>
+  <li>Build a pipeline one step at a time. Run each line and watch how the output changes:
+<pre><code><span class="p">$ </span>sort fruits.txt
+<span class="p">$ </span>sort fruits.txt | uniq
+<span class="p">$ </span>sort fruits.txt | uniq -c
+<span class="p">$ </span>sort fruits.txt | uniq -c | sort -rn
+<span class="p">$ </span>sort fruits.txt | uniq -c | sort -rn | head -n 3
+<span class="o">      5 apple
+      3 banana
+      2 mango</span></code></pre>
+    (<code>mango</code> and <code>cherry</code> both appear twice, so you may see <code>cherry</code> in third place instead.)</li>
+  <li>Work with CSV columns. Which cities are in the contacts file, and how many people in each?
+<pre><code><span class="p">$ </span>cut -d, -f2 contacts.csv
+<span class="p">$ </span>tail -n +2 contacts.csv | cut -d, -f2 | sort | uniq -c</code></pre>
+    (<code>tail -n +2</code> means "from line 2 on", which skips the header row.)</li>
+  <li>Save a result: <code>sort fruits.txt | uniq &gt; unique-fruits.txt</code>, then <code>cat unique-fruits.txt</code>.</li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Save the output of <code>ls</code> into a file called <code>files.txt</code>.</p>
+  <ul class="accept"><li>ls &gt; files.txt</li></ul>
+  <p class="hint">Hint: one angle bracket writes (and replaces).</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Add the current date to the end of <code>log.txt</code>, keeping what's already there.</p>
+  <ul class="accept"><li>date &gt;&gt; log.txt</li></ul>
+  <p class="hint">Hint: two angle brackets append.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Count how many entries <code>ls</code> prints, using a pipe.</p>
+  <ul class="accept"><li>ls | wc -l</li><li>ls -1 | wc -l</li></ul>
+  <p class="hint">Hint: pipe into the line counter.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Print each fruit in <code>fruits.txt</code> only once, sorted.</p>
+  <ul class="accept"><li>sort fruits.txt | uniq</li><li>sort -u fruits.txt</li><li>cat fruits.txt | sort | uniq</li><li>sort &lt; fruits.txt | uniq</li></ul>
+  <p class="hint">Hint: <code>uniq</code> only removes neighbouring duplicates, so something must come first.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. List <code>/root</code> but throw away any error messages.</p>
+  <ul class="accept"><li>ls /root 2&gt; /dev/null</li><li>ls /root 2&gt;/dev/null</li></ul>
+  <p class="hint">Hint: redirect stream 2 into the black hole.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Print only the second column (city) of <code>contacts.csv</code>.</p>
+  <ul class="accept"><li>cut -d, -f2 contacts.csv</li><li>cut -d , -f 2 contacts.csv</li><li>cut -d, -f 2 contacts.csv</li><li>cut -d , -f2 contacts.csv</li><li>cut -f2 -d, contacts.csv</li></ul>
+  <p class="hint">Hint: <code>cut</code> needs a delimiter (<code>-d</code>) and a field number (<code>-f</code>).</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. <code>log.txt</code> has 100 lines. You run <code>echo done &gt; log.txt</code>. How many lines now?</p>
+  <div class="options">
+    <button>101 lines</button>
+    <button>100 lines</button>
+    <button data-correct>1 line</button>
+    <button>0 lines</button>
+  </div>
+  <p class="why">A single <code>&gt;</code> replaces the whole file. To add a line, use <code>&gt;&gt;</code>.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. Why does <code>uniq fruits.txt</code> (without sort) still show <code>apple</code> several times?</p>
+  <div class="options">
+    <button data-correct>uniq only removes adjacent duplicate lines</button>
+    <button>uniq ignores lines with lowercase letters</button>
+    <button>uniq needs the -c option to do anything</button>
+    <button>uniq only reads input coming from a pipe</button>
+  </div>
+  <p class="why"><code>uniq</code> compares each line with the one just before it. Sorting first puts identical lines next to each other.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. What does <code>2&gt; errors.txt</code> capture?</p>
+  <div class="options">
+    <button>The first two lines of output</button>
+    <button>Output from two commands at once</button>
+    <button>The output, written two times</button>
+    <button data-correct>Only the error messages (stderr)</button>
+  </div>
+  <p class="why">Stream number 2 is stderr. Normal output (stream 1) still goes to the screen.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0006-pipes-and-redirection">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> William Shotts, <a href="https://linuxcommand.org/lc3_lts0070.php">LinuxCommand.org: I/O Redirection</a>. When you want more, MIT's <a href="https://missing.csail.mit.edu/2020/data-wrangling/">Missing Semester: Data Wrangling</a> (lecture video + notes) shows pipelines on real data.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Got a question about your own files, like "which file types fill my Downloads folder?" Ask Claude to help you build the pipeline step by step, instead of giving you the final answer.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0005-getting-help.html">← Lesson 5: Getting help</a>
+  <a href="0007-finding-things.html">Lesson 7: Finding things →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8 · Permissions and sudo | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 8 of 12 · about 25 minutes</p>
+  <h1>Permissions and sudo</h1>
+  <p class="lede">Read the <code>-rwxr-xr-x</code> code, fix "Permission denied", run your first script, and know when (and when not) to use <code>sudo</code>.</p>
+  <p class="mission">Mission link: "Permission denied" is the error beginners hit most. After today you'll know what it means and how to fix it safely, instead of blindly adding <code>sudo</code>.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Count the lines in <code>server.log</code> that contain <code>WARN</code>.</p>
+  <ul class="accept"><li>grep -c WARN server.log</li><li>grep WARN server.log | wc -l</li></ul>
+  <p class="hint">Hint: grep's count option.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Find every <code>.sh</code> file under the current directory.</p>
+  <ul class="accept"><li>find . -name "*.sh"</li><li>find -name "*.sh"</li><li>find . -type f -name "*.sh"</li><li>find . -name "*.sh" -type f</li><li>find . -iname "*.sh"</li></ul>
+  <p class="hint">Hint: find, -name, quoted pattern.</p>
+</div>
+
+<h2>Reading <code>ls -l</code></h2>
+
+<pre><code><span class="p">$ </span>ls -l projects/scripts/hello.sh
+<span class="o">-rw-r--r-- 1 you you 129 Dec  6 10:00 hello.sh</span></code></pre>
+
+<p>The first ten characters are the permissions (<a href="https://linuxcommand.org/lc3_lts0090.php">LinuxCommand: Permissions</a>):</p>
+
+<pre><code>-    rw-    r--    r--
+│    │      │      └── others: everyone else
+│    │      └───────── group:  members of the file's group
+│    └──────────────── user:   the file's owner
+└───────────────────── type:   - file, d directory, l link</code></pre>
+
+<table>
+  <tr><th>Letter</th><th>On a file</th><th>On a directory</th><th>Value</th></tr>
+  <tr><td><code>r</code></td><td>read the contents</td><td>list what's inside</td><td>4</td></tr>
+  <tr><td><code>w</code></td><td>change the contents</td><td>create, delete, rename inside it</td><td>2</td></tr>
+  <tr><td><code>x</code></td><td>run it as a program</td><td>enter it with <code>cd</code></td><td>1</td></tr>
+  <tr><td><code>-</code></td><td colspan="2">permission not granted</td><td>0</td></tr>
+</table>
+
+<p>After the permissions come the owner (<code>you</code>) and the group (<code>you</code>). So <code>-rw-r--r--</code> means: the owner can read and write; the group and everyone else can only read. Nobody can run it.</p>
+
+<h2>Changing permissions: <code>chmod</code></h2>
+
+<p><strong>Symbolic</strong> form: who (<code>u</code> user, <code>g</code> group, <code>o</code> others, <code>a</code> all), then <code>+</code> or <code>-</code>, then which letters:</p>
+<pre><code><span class="p">$ </span>chmod u+x hello.sh     <span class="c"># owner may execute</span>
+<span class="p">$ </span>chmod go-w notes.txt   <span class="c"># group and others may not write</span></code></pre>
+
+<p><strong>Numeric</strong> form: add up r=4, w=2, x=1 for each of user, group, others:</p>
+
+<table>
+  <tr><th>Number</th><th>Letters</th><th>Typical use</th></tr>
+  <tr><td><code>755</code></td><td><code>rwxr-xr-x</code></td><td>scripts and programs; folders</td></tr>
+  <tr><td><code>644</code></td><td><code>rw-r--r--</code></td><td>normal files</td></tr>
+  <tr><td><code>700</code></td><td><code>rwx------</code></td><td>private folder only you can enter</td></tr>
+  <tr><td><code>600</code></td><td><code>rw-------</code></td><td>private files, e.g. SSH keys</td></tr>
+</table>
+
+<p>Add <code>-R</code> to apply to a folder and everything in it. To change the <em>owner</em> use <code>chown user:group file</code>, which needs <code>sudo</code>.</p>
+
+<h2>Running your own script</h2>
+
+<p>To run a program that isn't installed system-wide, give its path. For something in the current folder that's <code>./name</code>. It must also have <code>x</code> permission, or you get <code>Permission denied</code>.</p>
+
+<h2>sudo: borrowing root's power</h2>
+
+<p>The <strong>root</strong> user can do anything to the system. Your normal account can't change system files, which protects you from mistakes and malware. <code>sudo command</code> runs one command as root:</p>
+
+<ul>
+  <li>It asks for <strong>your own</strong> password, not a separate root password.</li>
+  <li>While you type the password you may see <strong>nothing at all</strong>, or only <code>*</code>. That's normal: type it and press <kbd>Enter</kbd>.</li>
+  <li>After that it won't ask again for a few minutes.</li>
+  <li><code>sudo !!</code> re-runs your previous command with <code>sudo</code>, handy right after a "Permission denied".</li>
+</ul>
+
+<p class="note">On Ubuntu 26.04 the <code>sudo</code> command is <em>sudo-rs</em>, a memory-safe Rust rewrite. You use it exactly the same way.</p>
+
+<div class="callout danger">
+  <span class="label">sudo is not a fix-everything button</span>
+  <ul>
+    <li>You need <code>sudo</code> for system tasks: installing software, editing files in <code>/etc</code>, managing services.</li>
+    <li>You should <em>not</em> need it for files in your home folder. If you do, something is wrong. Usually a file was created with sudo and is now owned by root (fix: <code>sudo chown you:you file</code>).</li>
+    <li>Never run <code>chmod -R 777</code> to "fix" permissions. It lets every user and program change those files.</li>
+  </ul>
+</div>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Inspect the script and try to run it:
+<pre><code><span class="p">$ </span>cd ~/playground/projects/scripts
+<span class="p">$ </span>ls -l
+<span class="p">$ </span>cat hello.sh
+<span class="p">$ </span>./hello.sh
+<span class="o">bash: ./hello.sh: Permission denied</span></code></pre></li>
+  <li>Make it executable and run it:
+<pre><code><span class="p">$ </span>chmod u+x hello.sh
+<span class="p">$ </span>ls -l hello.sh            <span class="c"># -rwxr--r--: note the x</span>
+<span class="p">$ </span>./hello.sh</code></pre></li>
+  <li>Use the numeric form and take the permission away again:
+<pre><code><span class="p">$ </span>chmod 755 hello.sh && ls -l hello.sh
+<span class="p">$ </span>chmod 644 hello.sh && ls -l hello.sh</code></pre></li>
+  <li>Meet a file you're not allowed to read, then use sudo on a folder only root can list:
+<pre><code><span class="p">$ </span>cat /etc/shadow
+<span class="o">cat: /etc/shadow: Permission denied</span>
+<span class="p">$ </span>ls /root
+<span class="p">$ </span>sudo ls /root             <span class="c"># type your password; it may not be shown</span></code></pre></li>
+  <li>See who you are and which groups you belong to. Your account is in the <code>sudo</code> group, which is what allows you to use <code>sudo</code>:
+<pre><code><span class="p">$ </span>id
+<span class="p">$ </span>groups</code></pre></li>
+  <li>Look at real system permissions: <code>ls -l /etc/passwd /etc/shadow</code> and <code>ls -ld ~ /tmp</code>. Can you explain each one?</li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Give yourself (the owner) execute permission on <code>hello.sh</code>.</p>
+  <ul class="accept"><li>chmod u+x hello.sh</li><li>chmod +x hello.sh</li><li>chmod 744 hello.sh</li><li>chmod 755 hello.sh</li><li>chmod 700 hello.sh</li></ul>
+  <p class="hint">Hint: chmod, who = u, + , what = x.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Run <code>hello.sh</code> from the current directory.</p>
+  <ul class="accept"><li>./hello.sh</li><li>bash hello.sh</li></ul>
+  <p class="hint">Hint: dot, slash, name.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Set <code>notes.txt</code> to <code>rw-r--r--</code> using numbers.</p>
+  <ul class="accept"><li>chmod 644 notes.txt</li></ul>
+  <p class="hint">Hint: rw- = 4+2, r-- = 4.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. List the contents of <code>/root</code> as the administrator.</p>
+  <ul class="accept"><li>sudo ls /root</li><li>sudo ls -a /root</li><li>sudo ls -la /root</li></ul>
+  <p class="hint">Hint: put the magic word in front of a normal <code>ls</code>.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Re-run your previous command, this time with sudo.</p>
+  <ul class="accept"><li>sudo !!</li></ul>
+  <p class="hint">Hint: <code>!!</code> means "the last command".</p>
+</div>
+
+<div class="quiz">
+  <p class="q">6. Which permissions does <code>755</code> give?</p>
+  <div class="options">
+    <button>rwxrwxrwx</button>
+    <button>rw-r--r--</button>
+    <button>rwxr--r--</button>
+    <button data-correct>rwxr-xr-x</button>
+  </div>
+  <p class="why">7 = 4+2+1 = rwx for the owner; 5 = 4+1 = r-x for group and others.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. <code>sudo</code> asks for a password and nothing appears as you type. What's going on?</p>
+  <div class="options">
+    <button data-correct>It is hidden on purpose; keep typing</button>
+    <button>The keyboard layout changed to another one</button>
+    <button>You must type the root password instead</button>
+    <button>Konsole froze and must be restarted now</button>
+  </div>
+  <p class="why">Hiding the password (even its length) is a security feature. Type your own password and press <kbd>Enter</kbd>.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. On a <em>directory</em>, what does the <code>x</code> permission allow?</p>
+  <div class="options">
+    <button>Running every program inside it</button>
+    <button>Deleting the directory itself</button>
+    <button data-correct>Entering it with the cd command</button>
+    <button>Seeing hidden files inside it</button>
+  </div>
+  <p class="why">For directories, <code>r</code> = list names, <code>w</code> = create/delete entries, <code>x</code> = enter it and reach the files inside.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0008-permissions-and-sudo">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> William Shotts, <a href="https://linuxcommand.org/lc3_lts0090.php">LinuxCommand.org: Permissions</a>, which covers <code>chmod</code>, <code>su</code>, <code>sudo</code> and <code>chown</code>. Exact option list: <a href="https://man7.org/linux/man-pages/man1/chmod.1.html">chmod(1)</a>.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Hit a "Permission denied" in real life? Before adding <code>sudo</code>, paste the command and the output of <code>ls -l</code> on the file to Claude and ask <em>why</em>. You'll learn more from that one case than from any lesson.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0007-finding-things.html">← Lesson 7: Finding things</a>
+  <a href="0009-installing-software.html">Lesson 9: Installing software →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

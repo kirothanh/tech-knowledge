@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · Moving around | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 2 of 12 · about 20 minutes</p>
+  <h1>Moving around</h1>
+  <p class="lede">Walk anywhere on your disk with <code>cd</code>, know exactly where you are, and let <kbd>Tab</kbd> do the typing.</p>
+  <p class="mission">Mission link: Dolphin lets you click through folders. In the terminal, <code>cd</code> is the click. Fluent navigation is the base of everything else.</p>
+</header>
+
+<main>
+
+<h2>Warm-up from Lesson 1</h2>
+
+<div class="drill">
+  <p class="q">Print where you are right now.</p>
+  <ul class="accept"><li>pwd</li></ul>
+  <p class="hint">Hint: print working directory.</p>
+</div>
+
+<div class="drill">
+  <p class="q">List files here in long format.</p>
+  <ul class="accept"><li>ls -l</li></ul>
+  <p class="hint">Hint: ls plus the option for "long".</p>
+</div>
+
+<h2>One tree, starting at <code>/</code></h2>
+
+<p>Linux has no <code>C:</code> or <code>D:</code> drives. Every file lives in <strong>one tree</strong> whose top is the <strong>root directory</strong>, written <code>/</code>. USB sticks and other disks appear as folders inside it (on Kubuntu, under <code>/media/you</code>). (<a href="https://linuxcommand.org/lc3_lts0020.php">LinuxCommand: Navigation</a>)</p>
+
+<table>
+  <tr><th>Directory</th><th>What lives there</th></tr>
+  <tr><td><code>/home/you</code></td><td>Your files. Documents, Downloads, settings. Same as <code>~</code>.</td></tr>
+  <tr><td><code>/etc</code></td><td>System-wide configuration files (plain text).</td></tr>
+  <tr><td><code>/usr/bin</code></td><td>Most of the programs you run (<code>ls</code> is <code>/usr/bin/ls</code>).</td></tr>
+  <tr><td><code>/var/log</code></td><td>Log files: where the system writes what happened.</td></tr>
+  <tr><td><code>/tmp</code></td><td>Temporary files, wiped on reboot.</td></tr>
+  <tr><td><code>/media</code></td><td>Where USB drives show up.</td></tr>
+</table>
+
+<p class="note">The official layout is the <a href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html">Filesystem Hierarchy Standard</a>. Ubuntu's friendlier tour: <a href="https://help.ubuntu.com/community/LinuxFilesystemTreeOverview">Linux Filesystem Tree Overview</a>.</p>
+
+<h2>Paths: absolute and relative</h2>
+
+<p>A <strong>path</strong> is the address of a file or folder.</p>
+<ul>
+  <li>An <strong>absolute path</strong> starts with <code>/</code> and works from anywhere: <code>/home/you/Downloads</code>.</li>
+  <li>A <strong>relative path</strong> has no leading <code>/</code> and starts from where you are now: if you're in <code>/home/you</code>, then <code>Downloads</code> means the same folder.</li>
+</ul>
+
+<p>Four shortcuts make paths short:</p>
+
+<table>
+  <tr><th>Symbol</th><th>Means</th><th>Example</th></tr>
+  <tr><td><code>~</code></td><td>your home directory</td><td><code>cd ~/Documents</code></td></tr>
+  <tr><td><code>.</code></td><td>this directory</td><td><code>ls .</code></td></tr>
+  <tr><td><code>..</code></td><td>the parent (one level up)</td><td><code>cd ..</code></td></tr>
+  <tr><td><code>-</code></td><td>the directory you were in before (only with <code>cd</code>)</td><td><code>cd -</code></td></tr>
+</table>
+
+<p>And <code>cd</code> with nothing after it always takes you home.</p>
+
+<h2>Better <code>ls</code></h2>
+
+<table>
+  <tr><th>Command</th><th>Shows</th></tr>
+  <tr><td><code>ls -a</code></td><td><strong>a</strong>ll files, including hidden ones. Hidden files are simply files whose name starts with a dot, like <code>.bashrc</code>.</td></tr>
+  <tr><td><code>ls -l</code></td><td><strong>l</strong>ong format: permissions, owner, size, date.</td></tr>
+  <tr><td><code>ls -h</code></td><td>with <code>-l</code>: <strong>h</strong>uman-readable sizes (4.0K, 12M).</td></tr>
+  <tr><td><code>ls -lah</code></td><td>All three at once. Short options can be bundled.</td></tr>
+  <tr><td><code>ls /etc</code></td><td>The contents of another folder, without going there.</td></tr>
+</table>
+
+<div class="callout tip">
+  <span class="label">The most important key: Tab</span>
+  <p>Type the first few letters of a file or folder and press <kbd>Tab</kbd>. Bash completes the name. If there are several matches, press <kbd>Tab</kbd> twice to list them. Experienced users press <kbd>Tab</kbd> constantly; it's faster <em>and</em> prevents typos.</p>
+</div>
+
+<div class="callout warn">
+  <span class="label">Spaces in names</span>
+  <p>The shell splits on spaces, so <code>cd My Folder</code> fails. Use quotes, <code>cd "My Folder"</code>, or let <kbd>Tab</kbd> add the backslash for you: <code>cd My\ Folder</code>.</p>
+</div>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Climb to the very top and look around:
+<pre><code><span class="p">$ </span>cd /
+<span class="p">$ </span>pwd
+<span class="p">$ </span>ls</code></pre>
+    You should see <code>etc</code>, <code>home</code>, <code>usr</code>, <code>var</code> and friends from the table above.</li>
+  <li>Visit the configuration folder and come back:
+<pre><code><span class="p">$ </span>cd /etc
+<span class="p">$ </span>ls
+<span class="p">$ </span>cd -          <span class="c"># back to /</span>
+<span class="p">$ </span>cd            <span class="c"># home</span></code></pre></li>
+  <li>Walk to the practice sandbox, pressing <kbd>Tab</kbd> after the first 2–3 letters of each part instead of typing it all:
+<pre><code><span class="p">$ </span>cd ~/Workspace/tech-knowledge/linux/practice/sandbox
+<span class="p">$ </span>ls
+<span class="p">$ </span>ls -lah</code></pre></li>
+  <li>Go into <code>notes</code> and find the hidden file:
+<pre><code><span class="p">$ </span>cd notes
+<span class="p">$ </span>ls
+<span class="p">$ </span>ls -a         <span class="c"># .secret appears</span>
+<span class="p">$ </span>cd ..
+<span class="p">$ </span>pwd</code></pre></li>
+  <li>Look inside a folder without entering it: <code>ls projects/website</code>. That is a relative path.</li>
+</ol>
+
+<p>Today you are only <em>looking</em>. In Lesson 3 you'll copy this sandbox to <code>~/playground</code> and start changing things.</p>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Go to your home directory (any correct way).</p>
+  <ul class="accept"><li>cd</li><li>cd ~</li><li>cd $HOME</li><li>cd /home/you</li></ul>
+  <p class="hint">Hint: <code>cd</code> on its own works, so does <code>cd</code> with the home symbol.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Move up one level, to the parent directory.</p>
+  <ul class="accept"><li>cd ..</li></ul>
+  <p class="hint">Hint: two dots.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. List <em>all</em> files (hidden ones too), in long format, with human-readable sizes.</p>
+  <ul class="accept"><li>ls -lah</li><li>ls -la -h</li><li>ls -l -a -h</li></ul>
+  <p class="hint">Hint: bundle three options: a, l, h.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Jump back to the directory you were in just before.</p>
+  <ul class="accept"><li>cd -</li></ul>
+  <p class="hint">Hint: a single dash.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Without leaving your current folder, list what's inside <code>/var/log</code>.</p>
+  <ul class="accept"><li>ls /var/log</li></ul>
+  <p class="hint">Hint: give <code>ls</code> an absolute path as its argument.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">6. You are in <code>/home/you/Documents</code>. Which path is <em>absolute</em>?</p>
+  <div class="options">
+    <button>../Music/file.txt</button>
+    <button>./Music/file.txt</button>
+    <button data-correct>/tmp/old/file.txt</button>
+    <button>Pictures/file.txt</button>
+  </div>
+  <p class="why">Absolute paths start with <code>/</code>. Everything else is relative to the folder you're in.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. Why doesn't plain <code>ls</code> show <code>.bashrc</code>?</p>
+  <div class="options">
+    <button data-correct>Names starting with dot are hidden</button>
+    <button>Only root may read those files</button>
+    <button>It lives inside the /etc folder</button>
+    <button>Config files are stored as binary</button>
+  </div>
+  <p class="why">Any file whose name starts with <code>.</code> is hidden by convention. <code>ls -a</code> shows it. Nothing special about permissions.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. You typed <code>cd Do</code> and pressed <kbd>Tab</kbd> twice. Nothing completed, but <code>Documents/  Downloads/</code> appeared. Why?</p>
+  <div class="options">
+    <button>Tab only works on full names</button>
+    <button>Both of those folders are hidden</button>
+    <button data-correct>Two names start with those letters</button>
+    <button>The shell needs an absolute path</button>
+  </div>
+  <p class="why">When the start matches several names, bash can't choose, so double-<kbd>Tab</kbd> lists the candidates. Type one more letter (<code>c</code> or <code>w</code>) and press <kbd>Tab</kbd> again.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0002-moving-around">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> William Shotts, <a href="https://linuxcommand.org/lc3_lts0020.php">LinuxCommand.org: Navigation</a> and <a href="https://linuxcommand.org/lc3_lts0040.php">A Guided Tour</a>. Shotts also wrote the free book <a href="https://linuxcommand.org/tlcl.php"><em>The Linux Command Line</em></a>, the best single reference for this whole course.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Try asking Claude: "what is in <code>/usr/lib</code>?", or "why does Linux use one tree instead of drive letters?"</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0001-your-first-commands.html">← Lesson 1: Your first commands</a>
+  <a href="0003-files-and-directories.html">Lesson 3: Files and directories →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

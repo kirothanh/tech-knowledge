@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Most-used Linux commands | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="wide">
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="commands-cheatsheet.html">Cheat sheet</a>
+  <a href="glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Reference · prints on two pages</p>
+  <h1>The most-used Linux commands</h1>
+  <p class="lede">Everything from the twelve lessons, compressed. <code>UPPERCASE</code> words are placeholders. Each heading links back to its lesson.</p>
+</header>
+
+<div class="sheet">
+
+<section>
+  <h2>Navigation <a href="../lessons/0002-moving-around.html">L2</a></h2>
+  <table>
+    <tr><td><code>pwd</code></td><td>where am I?</td></tr>
+    <tr><td><code>ls</code> · <code>ls -lah</code></td><td>list · all, long, human sizes</td></tr>
+    <tr><td><code>cd DIR</code></td><td>go to DIR</td></tr>
+    <tr><td><code>cd</code> · <code>cd ~</code></td><td>go home</td></tr>
+    <tr><td><code>cd ..</code> · <code>cd -</code></td><td>up one level · back to previous</td></tr>
+    <tr><td><code>/</code> · <code>~</code> · <code>.</code> · <code>..</code></td><td>root · home · here · parent</td></tr>
+    <tr><td><kbd>Tab</kbd> · <kbd>Tab</kbd><kbd>Tab</kbd></td><td>complete name · list choices</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Files and directories <a href="../lessons/0003-files-and-directories.html">L3</a></h2>
+  <table>
+    <tr><td><code>mkdir DIR</code> · <code>mkdir -p A/B/C</code></td><td>make folder · with parents</td></tr>
+    <tr><td><code>touch FILE</code></td><td>create empty file</td></tr>
+    <tr><td><code>cp SRC DST</code> · <code>cp -r DIR DST</code></td><td>copy file · copy folder</td></tr>
+    <tr><td><code>mv SRC DST</code></td><td>move or rename</td></tr>
+    <tr><td><code>rm FILE</code> · <code>rm -r DIR</code></td><td>delete (no Trash!) · delete folder</td></tr>
+    <tr><td><code>rm -i</code> · <code>cp -i</code> · <code>mv -i</code></td><td>ask before deleting/overwriting</td></tr>
+    <tr><td><code>*</code> · <code>?</code> · <code>[abc]</code></td><td>any chars · one char · one of</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Reading and editing <a href="../lessons/0004-reading-and-editing-files.html">L4</a></h2>
+  <table>
+    <tr><td><code>cat FILE</code></td><td>print a short file</td></tr>
+    <tr><td><code>less FILE</code></td><td>scroll: <kbd>Space</kbd> <kbd>b</kbd> <kbd>/</kbd>word <kbd>n</kbd> <kbd>q</kbd></td></tr>
+    <tr><td><code>head -n 20 FILE</code> · <code>tail -n 20 FILE</code></td><td>first · last 20 lines</td></tr>
+    <tr><td><code>tail -f FILE</code></td><td>follow a growing log</td></tr>
+    <tr><td><code>wc -l FILE</code></td><td>count lines</td></tr>
+    <tr><td><code>file FILE</code></td><td>what kind of file is it?</td></tr>
+    <tr><td><code>nano FILE</code></td><td>edit: <kbd>^O</kbd> save, <kbd>^X</kbd> exit, <kbd>^W</kbd> search</td></tr>
+    <tr><td><code>kate FILE &amp;</code></td><td>open in Kubuntu's GUI editor</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Getting help <a href="../lessons/0005-getting-help.html">L5</a></h2>
+  <table>
+    <tr><td><code>CMD --help</code></td><td>quick summary</td></tr>
+    <tr><td><code>man CMD</code></td><td>full manual (keys as in <code>less</code>)</td></tr>
+    <tr><td><code>man -k WORD</code></td><td>search manuals by keyword</td></tr>
+    <tr><td><code>tldr CMD</code></td><td>practical examples (pkg <code>tealdeer</code>)</td></tr>
+    <tr><td><code>type CMD</code> · <code>which CMD</code></td><td>what kind of command · where is it</td></tr>
+    <tr><td><code>help CMD</code></td><td>help for bash built-ins (<code>cd</code>…)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Redirection and pipes <a href="../lessons/0006-pipes-and-redirection.html">L6</a></h2>
+  <table>
+    <tr><td><code>CMD &gt; FILE</code></td><td>output to file (overwrite!)</td></tr>
+    <tr><td><code>CMD &gt;&gt; FILE</code></td><td>append to file</td></tr>
+    <tr><td><code>CMD &lt; FILE</code></td><td>input from file</td></tr>
+    <tr><td><code>CMD 2&gt; FILE</code> · <code>CMD &amp;&gt; FILE</code></td><td>errors only · output + errors</td></tr>
+    <tr><td><code>CMD 2&gt; /dev/null</code></td><td>discard errors</td></tr>
+    <tr><td><code>A | B</code></td><td>A's output becomes B's input</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Filters <a href="../lessons/0006-pipes-and-redirection.html">L6</a></h2>
+  <table>
+    <tr><td><code>sort</code> · <code>sort -rn</code> · <code>sort -h</code></td><td>sort · reverse numeric · by size</td></tr>
+    <tr><td><code>uniq</code> · <code>uniq -c</code></td><td>drop adjacent duplicates · count</td></tr>
+    <tr><td><code>cut -d, -f2</code></td><td>field 2 of comma-separated lines</td></tr>
+    <tr><td><code>sort | uniq -c | sort -rn | head</code></td><td>top-N most common lines</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Finding things <a href="../lessons/0007-finding-things.html">L7</a></h2>
+  <table>
+    <tr><td><code>grep WORD FILE</code></td><td>lines containing WORD</td></tr>
+    <tr><td><code>grep -i</code> · <code>-n</code> · <code>-c</code> · <code>-v</code></td><td>ignore case · line nos · count · invert</td></tr>
+    <tr><td><code>grep -rn WORD DIR</code></td><td>search all files under DIR</td></tr>
+    <tr><td><code>find DIR -name "*.txt"</code></td><td>files by name (quote it!)</td></tr>
+    <tr><td><code>find DIR -type d</code> · <code>-type f</code></td><td>only folders · only files</td></tr>
+    <tr><td><code>find DIR -size +100M</code></td><td>files bigger than 100 MB</td></tr>
+    <tr><td><code>find DIR -mtime -7</code></td><td>changed in the last 7 days</td></tr>
+    <tr><td><code>locate NAME</code></td><td>instant name search (indexed)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Permissions and sudo <a href="../lessons/0008-permissions-and-sudo.html">L8</a></h2>
+  <table>
+    <tr><td><code>-rwxr-xr-x</code></td><td>type · user · group · others</td></tr>
+    <tr><td><code>r=4 w=2 x=1</code></td><td>755 = rwxr-xr-x · 644 = rw-r--r--</td></tr>
+    <tr><td><code>chmod u+x FILE</code></td><td>owner may execute</td></tr>
+    <tr><td><code>chmod 644 FILE</code> · <code>chmod -R</code></td><td>set numerically · recursively</td></tr>
+    <tr><td><code>sudo chown USER:GROUP FILE</code></td><td>change owner</td></tr>
+    <tr><td><code>./script.sh</code></td><td>run a program in this folder</td></tr>
+    <tr><td><code>sudo CMD</code> · <code>sudo !!</code></td><td>run as root · redo last with sudo</td></tr>
+    <tr><td><code>id</code> · <code>groups</code></td><td>who am I, which groups</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Installing software <a href="../lessons/0009-installing-software.html">L9</a></h2>
+  <table>
+    <tr><td><code>sudo apt update</code></td><td>refresh package list</td></tr>
+    <tr><td><code>sudo apt upgrade</code></td><td>install all updates</td></tr>
+    <tr><td><code>apt search WORD</code> · <code>apt show PKG</code></td><td>find · details</td></tr>
+    <tr><td><code>sudo apt install PKG</code></td><td>install</td></tr>
+    <tr><td><code>sudo apt remove PKG</code> · <code>purge</code></td><td>uninstall · also delete config</td></tr>
+    <tr><td><code>sudo apt autoremove</code></td><td>remove unneeded dependencies</td></tr>
+    <tr><td><code>sudo apt install ./FILE.deb</code></td><td>install a downloaded .deb</td></tr>
+    <tr><td><code>snap list</code> · <code>sudo snap install PKG</code></td><td>snap packages</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Processes and jobs <a href="../lessons/0010-processes-and-system.html">L10</a></h2>
+  <table>
+    <tr><td><code>ps aux</code> · <code>pgrep -a NAME</code></td><td>all processes · find by name</td></tr>
+    <tr><td><code>top</code> · <code>htop</code></td><td>live view (<kbd>q</kbd> quits)</td></tr>
+    <tr><td><code>kill PID</code> · <code>kill -9 PID</code></td><td>ask to quit · force (last resort)</td></tr>
+    <tr><td><code>pkill NAME</code></td><td>kill by name</td></tr>
+    <tr><td><code>CMD &amp;</code></td><td>run in background</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> · <kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>stop · pause foreground job</td></tr>
+    <tr><td><code>jobs</code> · <code>fg</code> · <code>bg</code> · <code>kill %1</code></td><td>list · foreground · background · kill job</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>System health <a href="../lessons/0010-processes-and-system.html">L10</a></h2>
+  <table>
+    <tr><td><code>df -h</code></td><td>disk space per drive</td></tr>
+    <tr><td><code>du -sh DIR</code> · <code>du -sh * | sort -h</code></td><td>folder size · biggest items</td></tr>
+    <tr><td><code>ncdu ~</code></td><td>interactive disk usage</td></tr>
+    <tr><td><code>free -h</code></td><td>memory</td></tr>
+    <tr><td><code>uptime</code> · <code>uname -r</code></td><td>load and uptime · kernel version</td></tr>
+    <tr><td><code>lsb_release -a</code> · <code>fastfetch</code></td><td>Ubuntu version · system summary</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>History and line editing <a href="../lessons/0011-shell-productivity.html">L11</a></h2>
+  <table>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>search history</td></tr>
+    <tr><td><code>history</code> · <code>!!</code> · <code>!42</code> · <code>!$</code></td><td>list · last cmd · cmd 42 · last arg</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> · <kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>start · end of line</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd> · <kbd>Ctrl</kbd>+<kbd>U</kbd> · <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>delete word · cut to start · cut to end</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>clear screen</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> / <kbd>V</kbd></td><td>copy / paste in Konsole</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Variables, aliases, chaining <a href="../lessons/0011-shell-productivity.html">L11</a></h2>
+  <table>
+    <tr><td><code>echo $HOME $USER $PATH</code></td><td>read variables</td></tr>
+    <tr><td><code>name=value</code> · <code>export name=value</code></td><td>set (no spaces!) · pass to programs</td></tr>
+    <tr><td><code>alias ll='ls -alF'</code></td><td>make a shortcut</td></tr>
+    <tr><td><code>nano ~/.bashrc</code> · <code>source ~/.bashrc</code></td><td>make permanent · reload</td></tr>
+    <tr><td><code>A ; B</code> · <code>A &amp;&amp; B</code> · <code>A || B</code></td><td>always · if A worked · if A failed</td></tr>
+    <tr><td><code>echo $?</code></td><td>exit status of last command (0 = ok)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Archives and downloads <a href="../lessons/0012-archives-and-networking.html">L12</a></h2>
+  <table>
+    <tr><td><code>tar -czf OUT.tar.gz DIR</code></td><td>create compressed archive</td></tr>
+    <tr><td><code>tar -tzf FILE.tar.gz</code></td><td>list contents</td></tr>
+    <tr><td><code>tar -xzf FILE.tar.gz -C DIR</code></td><td>extract (into DIR)</td></tr>
+    <tr><td><code>zip -r OUT.zip DIR</code> · <code>unzip FILE.zip</code></td><td>zip · unzip</td></tr>
+    <tr><td><code>wget URL</code> · <code>curl -O URL</code></td><td>download a file</td></tr>
+    <tr><td><code>curl -I URL</code></td><td>HTTP headers only</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Networking <a href="../lessons/0012-archives-and-networking.html">L12</a></h2>
+  <table>
+    <tr><td><code>ping -c 4 HOST</code></td><td>is it reachable?</td></tr>
+    <tr><td><code>ip a</code> · <code>ip r</code></td><td>my IP addresses · my router</td></tr>
+    <tr><td><code>ss -tulpn</code></td><td>listening ports</td></tr>
+    <tr><td><code>ssh USER@HOST</code></td><td>shell on another computer</td></tr>
+    <tr><td><code>scp FILE USER@HOST:PATH</code></td><td>copy over SSH</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Safety rules</h2>
+  <table>
+    <tr><td><code>rm</code></td><td>no Trash. <code>ls</code> the same pattern first</td></tr>
+    <tr><td><code>&gt;</code></td><td>overwrites. Never into the file you read</td></tr>
+    <tr><td><code>sudo</code></td><td>only for system changes, never by reflex</td></tr>
+    <tr><td><code>chmod 777</code></td><td>never the answer</td></tr>
+    <tr><td><code>curl … | sudo bash</code></td><td>runs a stranger's script as root</td></tr>
+    <tr><td>unsure?</td><td>ask your teacher <em>before</em> <kbd>Enter</kbd></td></tr>
+  </table>
+</section>
+
+</div>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

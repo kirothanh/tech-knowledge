@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10 · Processes and system health | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 10 of 12 · about 25 minutes</p>
+  <h1>Processes and system health</h1>
+  <p class="lede">See what's running, stop what's frozen, run things in the background, and check your disk and memory.</p>
+  <p class="mission">Mission link: when Kubuntu feels slow or an app hangs, these commands tell you <em>why</em>, and let you fix it without rebooting.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Install the package <code>ncdu</code>.</p>
+  <ul class="accept"><li>sudo apt install ncdu</li><li>sudo apt install -y ncdu</li></ul>
+  <p class="hint">Hint: Lesson 9.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Save the list of files in <code>/etc</code> to <code>etc-list.txt</code>.</p>
+  <ul class="accept"><li>ls /etc &gt; etc-list.txt</li></ul>
+  <p class="hint">Hint: ls, then the redirection that writes a file.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Set <code>script.sh</code> to <code>rwxr-xr-x</code> using numbers.</p>
+  <ul class="accept"><li>chmod 755 script.sh</li></ul>
+  <p class="hint">Hint: 4+2+1, then 4+1, then 4+1.</p>
+</div>
+
+<h2>Processes</h2>
+
+<p>A <strong>process</strong> is a running program. Every process has a number, its <strong>PID</strong> (process ID). Open Firefox twice and you have two processes from the same program.</p>
+
+<table>
+  <tr><th>Command</th><th>Shows / does</th></tr>
+  <tr><td><code>ps aux</code></td><td>A snapshot of <em>all</em> processes: user, PID, %CPU, %MEM, command.</td></tr>
+  <tr><td><code>ps aux | grep firefox</code></td><td>Find a specific one (Lesson 6 + 7 together).</td></tr>
+  <tr><td><code>pgrep -a firefox</code></td><td>Same thing, shorter: PIDs and command lines matching a name.</td></tr>
+  <tr><td><code>top</code></td><td>A live, updating view. <kbd>q</kbd> quits.</td></tr>
+  <tr><td><code>htop</code></td><td>A friendlier, colourful <code>top</code> (installed on Kubuntu). <kbd>F6</kbd> sort, <kbd>F9</kbd> kill, <kbd>F10</kbd> or <kbd>q</kbd> quit.</td></tr>
+</table>
+
+<h3>Stopping processes</h3>
+
+<p><code>kill</code> sends a <strong>signal</strong> to a process (<a href="https://man7.org/linux/man-pages/man1/kill.1.html">kill(1)</a>):</p>
+
+<table>
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td><code>kill 4242</code></td><td>Politely ask PID 4242 to quit (signal TERM). The program can save and clean up.</td></tr>
+  <tr><td><code>kill -9 4242</code></td><td>Force it to stop immediately (signal KILL). Unsaved work is lost. Last resort.</td></tr>
+  <tr><td><code>pkill firefox</code></td><td>Send TERM to every process whose name matches.</td></tr>
+</table>
+
+<p class="note">A frozen <em>window</em>? On KDE press <kbd>Meta</kbd>+<kbd>Ctrl</kbd>+<kbd>Esc</kbd>: the cursor becomes a skull, and the window you click is killed. The <em>System Monitor</em> app (search for it in the launcher) shows the same processes graphically.</p>
+
+<h2>Jobs: foreground and background</h2>
+
+<p>Normally a command runs in the <strong>foreground</strong>: the terminal waits until it's done. Job control lets you juggle (<a href="https://linuxcommand.org/lc3_lts0100.php">LinuxCommand: Job Control</a>):</p>
+
+<table>
+  <tr><th>Action</th><th>How</th></tr>
+  <tr><td>Start in the background</td><td>Add <code>&amp;</code>: <code>kate notes.txt &amp;</code></td></tr>
+  <tr><td>Stop the foreground job</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd> (ends it)</td></tr>
+  <tr><td>Pause the foreground job</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> (suspends it)</td></tr>
+  <tr><td>List your jobs</td><td><code>jobs</code></td></tr>
+  <tr><td>Continue a job in background / foreground</td><td><code>bg</code> / <code>fg</code> (or <code>fg %2</code> for job 2)</td></tr>
+  <tr><td>Kill a job by job number</td><td><code>kill %1</code></td></tr>
+</table>
+
+<h2>System health at a glance</h2>
+
+<table>
+  <tr><th>Command</th><th>Answers</th></tr>
+  <tr><td><code>df -h</code></td><td>How full are my disks? (<strong>d</strong>isk <strong>f</strong>ree; look at the line for <code>/</code>)</td></tr>
+  <tr><td><code>du -sh FOLDER</code></td><td>How big is this folder? (<strong>d</strong>isk <strong>u</strong>sage, <strong>s</strong>ummary)</td></tr>
+  <tr><td><code>du -sh * | sort -h</code></td><td>Which items here are biggest? (or use <code>ncdu</code>)</td></tr>
+  <tr><td><code>free -h</code></td><td>How much memory (RAM) is used and available?</td></tr>
+  <tr><td><code>uptime</code></td><td>How long since boot, and how busy (load average)?</td></tr>
+  <tr><td><code>uname -r</code></td><td>Which Linux kernel version?</td></tr>
+  <tr><td><code>lsb_release -a</code></td><td>Which Ubuntu release?</td></tr>
+  <tr><td><code>fastfetch</code></td><td>A pretty summary of all of the above (pre-installed on your Kubuntu).</td></tr>
+</table>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Look at processes:
+<pre><code><span class="p">$ </span>ps aux | head
+<span class="p">$ </span>ps aux | wc -l             <span class="c"># how many processes?</span>
+<span class="p">$ </span>pgrep -a konsole</code></pre></li>
+  <li>Open <code>htop</code>. Press <kbd>F6</kbd> and sort by <code>PERCENT_MEM</code> to see what uses the most memory. Quit with <kbd>q</kbd>.</li>
+  <li>Practise job control with <code>sleep</code>, a command that just waits:
+<pre><code><span class="p">$ </span>sleep 300 &amp;
+<span class="o">[1] 12345</span>
+<span class="p">$ </span>jobs
+<span class="p">$ </span>fg                        <span class="c"># now it blocks the terminal</span>
+<span class="c">  (press Ctrl+Z to pause it)</span>
+<span class="p">$ </span>bg                        <span class="c"># running again, in the background</span>
+<span class="p">$ </span>kill %1
+<span class="p">$ </span>jobs</code></pre></li>
+  <li>Kill by PID:
+<pre><code><span class="p">$ </span>sleep 500 &amp;
+<span class="p">$ </span>pgrep -a sleep            <span class="c"># note the PID</span>
+<span class="p">$ </span>kill PID                  <span class="c"># replace PID with the number</span></code></pre></li>
+  <li>Open an app without blocking the terminal: <code>kate ~/playground/notes/todo.txt &amp;</code>. Your prompt comes right back.</li>
+  <li>Check your machine's health:
+<pre><code><span class="p">$ </span>df -h
+<span class="p">$ </span>free -h
+<span class="p">$ </span>du -sh ~/Downloads
+<span class="p">$ </span>cd ~ &amp;&amp; du -sh * 2&gt; /dev/null | sort -h | tail -n 5
+<span class="p">$ </span>uptime
+<span class="p">$ </span>lsb_release -a
+<span class="p">$ </span>fastfetch</code></pre></li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Show a snapshot of all running processes.</p>
+  <ul class="accept"><li>ps aux</li><li>ps -ef</li><li>ps -e</li><li>ps -A</li></ul>
+  <p class="hint">Hint: <code>ps</code> plus three letters (no dash) for "all users, user-oriented, include everything".</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Find the processes whose name contains <code>konsole</code>.</p>
+  <ul class="accept"><li>ps aux | grep konsole</li><li>pgrep -a konsole</li><li>pgrep konsole</li><li>ps -ef | grep konsole</li><li>pgrep -l konsole</li></ul>
+  <p class="hint">Hint: pipe <code>ps aux</code> into grep, or use <code>pgrep</code>.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Politely stop the process with PID <code>4242</code>.</p>
+  <ul class="accept"><li>kill 4242</li><li>kill -TERM 4242</li><li>kill -15 4242</li></ul>
+  <p class="hint">Hint: the default signal is the polite one.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Show disk space on all mounted drives, in human-readable sizes.</p>
+  <ul class="accept"><li>df -h</li></ul>
+  <p class="hint">Hint: <strong>d</strong>isk <strong>f</strong>ree.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Show the total size of your <code>~/Downloads</code> folder.</p>
+  <ul class="accept"><li>du -sh ~/Downloads</li><li>du -hs ~/Downloads</li><li>du -sh Downloads</li><li>du -sh /home/you/Downloads</li></ul>
+  <p class="hint">Hint: <strong>d</strong>isk <strong>u</strong>sage, with summary + human options.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Show memory usage in human-readable units.</p>
+  <ul class="accept"><li>free -h</li></ul>
+  <p class="hint">Hint: how much RAM is <em>free</em>?</p>
+</div>
+
+<div class="drill">
+  <p class="q">7. You pressed <kbd>Ctrl</kbd>+<kbd>Z</kbd> on a job. Bring it back to the foreground.</p>
+  <ul class="accept"><li>fg</li><li>fg %1</li><li>fg 1</li></ul>
+  <p class="hint">Hint: two letters, <strong>f</strong>ore<strong>g</strong>round.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. When should you use <code>kill -9</code> instead of plain <code>kill</code>?</p>
+  <div class="options">
+    <button>Always, since it is the faster one</button>
+    <button data-correct>Only when a plain kill did not work</button>
+    <button>Only for processes that belong to root</button>
+    <button>Never, because it shuts the system down</button>
+  </div>
+  <p class="why">Plain <code>kill</code> (TERM) lets the program clean up and save. <code>-9</code> (KILL) can't be ignored, but also can't be cleaned up after. Use it only for truly stuck processes.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. What does <code>&amp;</code> at the end of a command do?</p>
+  <div class="options">
+    <button>Runs the command as the root user</button>
+    <button>Runs it twice, one after another</button>
+    <button data-correct>Runs it in the background right away</button>
+    <button>Runs it again if the first try fails</button>
+  </div>
+  <p class="why">A single trailing <code>&amp;</code> starts the job in the background and gives you your prompt back. (Two, <code>&amp;&amp;</code>, between commands means "and then, if it worked". Next lesson.)</p>
+</div>
+
+<div class="quiz">
+  <p class="q">10. Your disk is nearly full. Which command shows <em>which folder</em> is to blame?</p>
+  <div class="options">
+    <button data-correct>du -sh * | sort -h</button>
+    <button>df -h | sort -h -r</button>
+    <button>free -h | sort -h</button>
+    <button>ps aux | sort -h</button>
+  </div>
+  <p class="why"><code>df</code> says <em>how full</em> each disk is; <code>du</code> says <em>what</em> is using the space. <code>ncdu</code> does the same interactively.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0010-processes-and-system">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> William Shotts, <a href="https://linuxcommand.org/lc3_lts0100.php">LinuxCommand.org: Job Control</a>, covering <code>ps</code>, <code>jobs</code>, <code>bg</code>, <code>fg</code> and <code>kill</code>. Then skim <a href="https://man7.org/linux/man-pages/man1/ps.1.html">ps(1)</a>, section "EXAMPLES".</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Paste the top lines of your <code>htop</code> or the output of <code>free -h</code> and ask Claude to interpret them. "Is 80% memory used a problem?" is a great question to ask.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0009-installing-software.html">← Lesson 9: Installing software</a>
+  <a href="0011-shell-productivity.html">Lesson 11: Shell productivity →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

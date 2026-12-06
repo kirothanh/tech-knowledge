@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="commands-cheatsheet.html">Cheat sheet</a>
+  <a href="glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Reference</p>
+  <h1>Glossary</h1>
+  <p class="lede">The words this course uses, each defined once. Lessons stick to these terms. Where the wider world uses several names for one idea, the preferred one is in bold and the others are listed under <em>also called</em>.</p>
+</header>
+
+<main>
+
+<h2>The terminal</h2>
+<dl class="glossary">
+  <dt>Terminal</dt>
+  <dd>A window that displays text and passes your keystrokes to the shell. On Kubuntu the terminal app is <strong>Konsole</strong>. <span class="avoid">Also called: terminal emulator, console.</span></dd>
+
+  <dt>Shell</dt>
+  <dd>The program inside the terminal that reads commands and runs them. Kubuntu's default shell is <strong>bash</strong>. <span class="avoid">Also called: command interpreter.</span></dd>
+
+  <dt>Prompt</dt>
+  <dd>The text the shell prints when it's ready for a command, e.g. <code>you@kubuntu:~$</code>. <code>$</code> means normal user, <code>#</code> means root.</dd>
+
+  <dt>Command</dt>
+  <dd>The first word you type: the name of a program, built-in, or alias to run.</dd>
+
+  <dt>Option</dt>
+  <dd>A word starting with <code>-</code> or <code>--</code> that changes how a command behaves (<code>-l</code>, <code>--help</code>). Short options can be bundled: <code>-lah</code>. <span class="avoid">Also called: flag, switch.</span></dd>
+
+  <dt>Argument</dt>
+  <dd>What a command works on, usually a file, folder or text (<code>/etc</code> in <code>ls -l /etc</code>). <span class="avoid">Also called: parameter, operand.</span></dd>
+
+  <dt>Built-in</dt>
+  <dd>A command that is part of bash itself rather than a separate program (<code>cd</code>, <code>history</code>, <code>alias</code>). Documented with <code>help</code>, not <code>man</code>.</dd>
+
+  <dt>Man page</dt>
+  <dd>The official manual for a command, opened with <code>man NAME</code>. <span class="avoid">Also called: manual page.</span></dd>
+
+  <dt>Tab completion</dt>
+  <dd>Pressing <kbd>Tab</kbd> to have the shell finish a command or file name for you.</dd>
+</dl>
+
+<h2>Files and paths</h2>
+<dl class="glossary">
+  <dt>Directory</dt>
+  <dd>A container for files and other directories. <span class="avoid">Also called: folder (same thing; this course uses both).</span></dd>
+
+  <dt>Root directory</dt>
+  <dd>The top of the single file tree, written <code>/</code>. Every path starts here.</dd>
+
+  <dt>Home directory</dt>
+  <dd>Your personal directory, <code>/home/you</code>, written <code>~</code>.</dd>
+
+  <dt>Working directory</dt>
+  <dd>The directory you are "in" right now; relative paths start from here. Shown by <code>pwd</code>. <span class="avoid">Also called: current directory.</span></dd>
+
+  <dt>Path</dt>
+  <dd>The address of a file or directory. An <strong>absolute path</strong> starts with <code>/</code>; a <strong>relative path</strong> starts from the working directory.</dd>
+
+  <dt>Hidden file</dt>
+  <dd>A file whose name starts with <code>.</code>, shown only by <code>ls -a</code>. Often a configuration file, like <code>.bashrc</code>. <span class="avoid">Also called: dotfile.</span></dd>
+
+  <dt>Wildcard</dt>
+  <dd>A pattern (<code>*</code>, <code>?</code>, <code>[abc]</code>) the shell expands into matching file names before running the command. <span class="avoid">Also called: glob.</span></dd>
+
+  <dt>Recursive</dt>
+  <dd>Applying to a directory <em>and everything inside it</em>, all the way down. Usually <code>-r</code> or <code>-R</code>.</dd>
+</dl>
+
+<h2>Input and output</h2>
+<dl class="glossary">
+  <dt>Standard streams</dt>
+  <dd>Every command's three default channels: <strong>stdin</strong> (0, input), <strong>stdout</strong> (1, normal output), <strong>stderr</strong> (2, error messages).</dd>
+
+  <dt>Redirection</dt>
+  <dd>Sending a stream to or from a file instead of the screen or keyboard (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>, <code>2&gt;</code>).</dd>
+
+  <dt>Pipe</dt>
+  <dd>The <code>|</code> operator, which connects one command's stdout to the next command's stdin.</dd>
+
+  <dt>Filter</dt>
+  <dd>A command that reads text, transforms it, and writes the result (<code>sort</code>, <code>uniq</code>, <code>grep</code>, <code>cut</code>, <code>head</code>).</dd>
+
+  <dt>Exit status</dt>
+  <dd>The number a command returns when it ends: 0 means success, anything else means failure. Read it with <code>echo $?</code>. <span class="avoid">Also called: exit code, return code.</span></dd>
+</dl>
+
+<h2>Users and permissions</h2>
+<dl class="glossary">
+  <dt>Permissions</dt>
+  <dd>The read (<code>r</code>), write (<code>w</code>) and execute (<code>x</code>) rights on a file, set separately for its user (owner), group, and others. <span class="avoid">Also called: mode.</span></dd>
+
+  <dt>Owner</dt>
+  <dd>The user a file belongs to; shown in <code>ls -l</code>, changed with <code>chown</code>.</dd>
+
+  <dt>Group</dt>
+  <dd>A named set of users that can share permissions. Your account is in the <code>sudo</code> group, which is what lets you use <code>sudo</code>.</dd>
+
+  <dt>Root</dt>
+  <dd>The administrator account, which may do anything. (Not to be confused with the root <em>directory</em>, <code>/</code>.) <span class="avoid">Also called: superuser.</span></dd>
+
+  <dt>sudo</dt>
+  <dd>A command that runs one other command as root, after asking for your own password.</dd>
+</dl>
+
+<h2>Software</h2>
+<dl class="glossary">
+  <dt>Package</dt>
+  <dd>A bundle containing a program plus metadata about its version and dependencies.</dd>
+
+  <dt>Dependency</dt>
+  <dd>Another package that a package needs in order to work; installed automatically by the package manager.</dd>
+
+  <dt>Repository</dt>
+  <dd>A trusted server that hosts packages for your Ubuntu release. <span class="avoid">Also called: repo, software source.</span></dd>
+
+  <dt>Package manager</dt>
+  <dd>The system that installs, upgrades and removes packages. On Ubuntu: <strong>APT</strong> (command <code>apt</code>), plus <strong>snap</strong> for snap packages. Discover is a graphical front-end to both.</dd>
+</dl>
+
+<h2>Processes</h2>
+<dl class="glossary">
+  <dt>Process</dt>
+  <dd>A running instance of a program.</dd>
+
+  <dt>PID</dt>
+  <dd>The unique number identifying a process. <span class="avoid">Also called: process ID.</span></dd>
+
+  <dt>Signal</dt>
+  <dd>A message sent to a process, e.g. TERM (please quit) or KILL (stop now), usually with <code>kill</code>.</dd>
+
+  <dt>Job</dt>
+  <dd>A command started from your current shell, which can be moved between foreground and background (<code>jobs</code>, <code>fg</code>, <code>bg</code>).</dd>
+
+  <dt>Foreground / background</dt>
+  <dd>A foreground job holds the terminal until it finishes; a background job (started with <code>&amp;</code>) runs while you keep typing.</dd>
+</dl>
+
+<h2>Shell environment</h2>
+<dl class="glossary">
+  <dt>Variable</dt>
+  <dd>A named value stored by the shell, read with <code>$NAME</code> (<code>$HOME</code>, <code>$USER</code>). <strong>Environment variables</strong> are the ones passed on to programs (<code>export</code>).</dd>
+
+  <dt>PATH</dt>
+  <dd>The variable listing the directories the shell searches when you type a command name.</dd>
+
+  <dt>Alias</dt>
+  <dd>A short name the shell replaces with a longer command (<code>ll</code> → <code>ls -alF</code>).</dd>
+
+  <dt>.bashrc</dt>
+  <dd>The file <code>~/.bashrc</code>, a script bash runs at the start of every interactive session. It's where permanent aliases and settings go.</dd>
+
+  <dt>Script</dt>
+  <dd>A text file of shell commands that can be run as a program (needs <code>x</code> permission, run with <code>./name.sh</code>).</dd>
+</dl>
+
+<h2>Archives and network</h2>
+<dl class="glossary">
+  <dt>Archive</dt>
+  <dd>A single file that bundles many files, often compressed (<code>.tar.gz</code>, <code>.zip</code>). <span class="avoid">Also called: tarball (for .tar.gz).</span></dd>
+
+  <dt>IP address</dt>
+  <dd>The numeric address of a device on a network (e.g. <code>192.168.1.20</code>); shown with <code>ip a</code>.</dd>
+
+  <dt>DNS</dt>
+  <dd>The system that turns names like <code>ubuntu.com</code> into IP addresses.</dd>
+
+  <dt>SSH</dt>
+  <dd>Secure Shell: an encrypted way to get a shell on another computer (<code>ssh user@host</code>).</dd>
+</dl>
+
+</main>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

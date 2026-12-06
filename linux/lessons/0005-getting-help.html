@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 · Getting help | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 5 of 12 · about 15 minutes</p>
+  <h1>Getting help</h1>
+  <p class="lede">Nobody memorises every option. Fluent users are just fast at looking things up. Learn the four ways your system explains itself.</p>
+  <p class="mission">Mission link: this lesson makes you independent. After it, any command you meet (in a tutorial, an error message, a forum post) is something you can investigate yourself.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Show the last 5 lines of <code>server.log</code>.</p>
+  <ul class="accept"><li>tail -n 5 server.log</li><li>tail -5 server.log</li><li>tail -n5 server.log</li></ul>
+  <p class="hint">Hint: tail plus a line count.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Copy the folder <code>notes</code> to <code>notes-copy</code>.</p>
+  <ul class="accept"><li>cp -r notes notes-copy</li><li>cp -R notes notes-copy</li><li>cp -a notes notes-copy</li></ul>
+  <p class="hint">Hint: copying folders needs one extra option.</p>
+</div>
+
+<h2>1. <code>--help</code>: the quick summary</h2>
+
+<p>Almost every command prints a short usage summary with <code>--help</code>:</p>
+<pre><code><span class="p">$ </span>mkdir --help</code></pre>
+<p>Use it when you roughly know the command and just need to remember an option.</p>
+
+<h2>2. <code>man</code>: the full manual</h2>
+
+<p><code>man ls</code> opens the <strong>man page</strong> (manual page) for <code>ls</code>. It opens in <code>less</code>, so you already know the keys: <kbd>Space</kbd>, <kbd>/</kbd>search, <kbd>n</kbd>, <kbd>q</kbd>. Every man page has the same sections:</p>
+
+<table>
+  <tr><th>Section</th><th>Tells you</th></tr>
+  <tr><td>NAME</td><td>One line: what it is.</td></tr>
+  <tr><td>SYNOPSIS</td><td>How to type it. <code>[ ]</code> = optional, <code>...</code> = can repeat.</td></tr>
+  <tr><td>DESCRIPTION</td><td>What it does, then every option explained.</td></tr>
+  <tr><td>EXAMPLES</td><td>Not always present, but gold when it is. Jump there with <code>/EXAMPLES</code>.</td></tr>
+</table>
+
+<p>For example, <code>ls [OPTION]... [FILE]...</code> means: options are optional and can repeat; files are optional and can repeat. Don't know a command's name? Search all man page descriptions with <code>man -k keyword</code> (same as <code>apropos keyword</code>).</p>
+
+<p class="note">Man pages are also online, nicely formatted: <a href="https://manpages.ubuntu.com/">manpages.ubuntu.com</a> (Ubuntu's own) and <a href="https://man7.org/linux/man-pages/">man7.org</a>.</p>
+
+<h2>3. <code>type</code> and <code>help</code>: what kind of command is this?</h2>
+
+<p>Some commands are separate programs, others are built into bash itself. That matters, because built-ins have no man page:</p>
+
+<pre><code><span class="p">$ </span>man cd
+<span class="o">No manual entry for cd</span>
+<span class="p">$ </span>type cd
+<span class="o">cd is a shell builtin</span>
+<span class="p">$ </span>help cd         <span class="c"># help is for bash built-ins</span>
+<span class="p">$ </span>type ls
+<span class="o">ls is aliased to `ls --color=auto'</span>
+<span class="p">$ </span>which ls        <span class="c"># where is the program file?</span>
+<span class="o">/usr/bin/ls</span></code></pre>
+
+<p>(<a href="https://linuxcommand.org/lc3_lts0060.php">LinuxCommand: Working with Commands</a> explains the four kinds of command: programs, built-ins, functions and aliases.)</p>
+
+<div class="callout tip">
+  <span class="label">A detail about your Kubuntu</span>
+  <p>Run <code>ls --version</code>. On Ubuntu 26.04 it says <em>uutils coreutils</em>: Ubuntu now ships a Rust rewrite of the classic GNU tools (<code>ls</code>, <code>cp</code>, <code>mv</code>…). The commands and options in this course work the same. If a man page and your system ever disagree, <code>--help</code> on your machine is the truth.</p>
+</div>
+
+<h2>4. Examples-first helpers</h2>
+
+<ul>
+  <li><strong>tldr</strong>: short, example-only pages for common commands (<a href="https://tldr.sh/">tldr.sh</a>). You'll install it in Lesson 9 (package <code>tealdeer</code>), then <code>tldr tar</code> shows the five ways people actually use <code>tar</code>.</li>
+  <li><strong><a href="https://explainshell.com/">explainshell.com</a></strong>: paste a whole command line and it labels every part, using the real man pages.</li>
+  <li><strong>Your teacher</strong>: ask Claude. Especially useful for <em>why</em> questions the manuals don't answer.</li>
+</ul>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Read the <code>ls</code> manual. Find the option that sorts by modification time: type <code>/modification</code> <kbd>Enter</kbd>, press <kbd>n</kbd> until you find it, then <kbd>q</kbd>.
+<pre><code><span class="p">$ </span>man ls</code></pre>
+    Then try it: <code>ls -lt ~/playground</code>.</li>
+  <li>Compare the quick help: <code>ls --help</code>. Shorter, no scrolling.</li>
+  <li>Don't know the name? Search: <code>man -k "space usage"</code>. Spot <code>df</code> in the results (you'll use it in Lesson 10).</li>
+  <li>Investigate command types: <code>type cd</code>, <code>type ls</code>, <code>type ll</code>, <code>which nano</code>, <code>help cd</code>.</li>
+  <li>Open <a href="https://explainshell.com/">explainshell.com</a> and paste <code>ls -lah ~/playground</code>.</li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Open the full manual page for <code>cp</code>.</p>
+  <ul class="accept"><li>man cp</li></ul>
+  <p class="hint">Hint: three letters, short for "manual".</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Print the quick usage summary for <code>mkdir</code>.</p>
+  <ul class="accept"><li>mkdir --help</li></ul>
+  <p class="hint">Hint: a long option with two dashes.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Search all man pages for the keyword <code>copy</code>.</p>
+  <ul class="accept"><li>man -k copy</li><li>apropos copy</li></ul>
+  <p class="hint">Hint: <code>man</code> with the <strong>k</strong>eyword option, or its twin <code>apropos</code>.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Find out what kind of command <code>cd</code> is.</p>
+  <ul class="accept"><li>type cd</li><li>type -a cd</li></ul>
+  <p class="hint">Hint: ask bash what <em>type</em> of thing it is.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Show the help for the bash built-in <code>cd</code>.</p>
+  <ul class="accept"><li>help cd</li></ul>
+  <p class="hint">Hint: built-ins use a different help command than <code>man</code>.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Show the path of the program file that runs when you type <code>nano</code>.</p>
+  <ul class="accept"><li>which nano</li><li>type -p nano</li><li>command -v nano</li></ul>
+  <p class="hint">Hint: ask <em>which</em> file it is.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. A SYNOPSIS says <code>rm [OPTION]... [FILE]...</code>. What do the square brackets mean?</p>
+  <div class="options">
+    <button>That part must be typed</button>
+    <button>That part needs root access</button>
+    <button data-correct>That part may be left out</button>
+    <button>That part is typed in brackets</button>
+  </div>
+  <p class="why">Square brackets mark optional parts; you never type the brackets themselves. The <code>...</code> means the part can be repeated.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. <code>man cd</code> says "No manual entry for cd". Why?</p>
+  <div class="options">
+    <button data-correct>cd is built into the bash shell</button>
+    <button>cd is too simple to need a manual</button>
+    <button>Manuals are only for root users</button>
+    <button>The manual pages are not installed</button>
+  </div>
+  <p class="why"><code>cd</code> must change the shell's own location, so it can't be a separate program. It's a built-in. Use <code>help cd</code>.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. Inside a man page, how do you search for the word <code>recursive</code>?</p>
+  <div class="options">
+    <button>Ctrl+F then type recursive</button>
+    <button>Type ?help recursive then Enter</button>
+    <button>Press s then type recursive</button>
+    <button data-correct>Type /recursive then press Enter</button>
+  </div>
+  <p class="why">Man pages are shown in <code>less</code>: <kbd>/</kbd> searches forward, <kbd>n</kbd> jumps to the next match.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0005-getting-help">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> William Shotts, <a href="https://linuxcommand.org/lc3_lts0060.php">LinuxCommand.org: Working with Commands</a>, covering <code>type</code>, <code>which</code>, <code>help</code>, <code>--help</code>, <code>man</code> and <code>apropos</code>. Then read one real man page top to bottom: <a href="https://man7.org/linux/man-pages/man1/ls.1.html">ls(1)</a>.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Found an option in a man page that you don't understand? Copy the paragraph and ask Claude to explain it with an example you can run in <code>~/playground</code>.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0004-reading-and-editing-files.html">← Lesson 4: Reading and editing files</a>
+  <a href="0006-pipes-and-redirection.html">Lesson 6: Pipes and redirection →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

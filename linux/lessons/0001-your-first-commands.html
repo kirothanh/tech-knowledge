@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · Your first commands | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 1 of 12 · about 15 minutes</p>
+  <h1>Your first commands</h1>
+  <p class="lede">Open a terminal on your Kubuntu machine, read what it is telling you, and run your first six commands.</p>
+  <p class="mission">Mission link: everything else in this course happens inside this window. The goal today is just to make it feel less scary.</p>
+</header>
+
+<main>
+
+<h2>Terminal, shell, Konsole</h2>
+
+<p>On Kubuntu the terminal app is called <strong>Konsole</strong>. Open it with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>, or click the Application Launcher (bottom-left), type <em>Konsole</em> and press <kbd>Enter</kbd>.</p>
+
+<p class="note">Konsole has tabs (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>) and split views. See the <a href="https://userbase.kde.org/Konsole">KDE Konsole handbook</a>.</p>
+
+<p>Two words you will see everywhere:</p>
+<ul>
+  <li>The <strong>terminal</strong> (Konsole) is just a window that shows text and sends your keystrokes along.</li>
+  <li>The <strong>shell</strong> is the program running inside it that reads your commands and runs them. On Kubuntu the shell is <strong>bash</strong>. (<a href="https://linuxcommand.org/lc3_lts0010.php">LinuxCommand: What is "the Shell"?</a>)</li>
+</ul>
+
+<h2>Read the prompt</h2>
+
+<p>When Konsole opens you see a <strong>prompt</strong>. It looks something like this (your name and computer name will be different):</p>
+
+<pre><code><span class="p">you@kubuntu:~$ </span></code></pre>
+
+<table>
+  <tr><th>Part</th><th>Meaning</th></tr>
+  <tr><td><code>you</code></td><td>The user you are logged in as.</td></tr>
+  <tr><td><code>kubuntu</code></td><td>The computer's name (its <em>hostname</em>).</td></tr>
+  <tr><td><code>~</code></td><td>The folder you are in right now. <code>~</code> is short for your <strong>home directory</strong>, <code>/home/you</code>.</td></tr>
+  <tr><td><code>$</code></td><td>"Ready for a command, normal user." If it shows <code>#</code>, you are the all-powerful <em>root</em> user. Be careful.</td></tr>
+</table>
+
+<h2>The shape of every command</h2>
+
+<pre><code><span class="p">$ </span>ls -l /etc
+<span class="c"># command  option  argument</span></code></pre>
+
+<ul>
+  <li><strong>Command</strong>: what to run (<code>ls</code> = list files).</li>
+  <li><strong>Options</strong> (also called flags) change <em>how</em> it runs. They start with <code>-</code> (short: <code>-l</code>) or <code>--</code> (long: <code>--all</code>).</li>
+  <li><strong>Arguments</strong>: <em>what</em> it works on (<code>/etc</code>, a folder).</li>
+</ul>
+
+<p>Spaces separate the parts, and <strong>everything is case-sensitive</strong>: <code>ls</code> works, <code>LS</code> does not.</p>
+
+<h2>Six commands to start with</h2>
+
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>pwd</code></td><td><strong>P</strong>rint <strong>w</strong>orking <strong>d</strong>irectory: where am I?</td></tr>
+  <tr><td><code>ls</code></td><td><strong>L</strong>i<strong>s</strong>t the files and folders here.</td></tr>
+  <tr><td><code>whoami</code></td><td>Print your username.</td></tr>
+  <tr><td><code>date</code></td><td>Print the current date and time.</td></tr>
+  <tr><td><code>echo hello</code></td><td>Print the text you give it. Useful far more often than you'd expect.</td></tr>
+  <tr><td><code>clear</code></td><td>Clear the screen (shortcut: <kbd>Ctrl</kbd>+<kbd>L</kbd>).</td></tr>
+</table>
+
+<div class="callout tip">
+  <span class="label">Two keys that save you</span>
+  <p><kbd>↑</kbd> brings back your previous command, so you never retype. <kbd>Ctrl</kbd>+<kbd>C</kbd> stops whatever is running and gives you a fresh prompt. When in doubt, <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
+</div>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Open Konsole with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>.</li>
+  <li>Type each command, then press <kbd>Enter</kbd>:
+<pre><code><span class="p">$ </span>pwd
+<span class="o">/home/you</span>
+<span class="p">$ </span>whoami
+<span class="p">$ </span>ls
+<span class="p">$ </span>ls -l
+<span class="p">$ </span>date
+<span class="p">$ </span>echo I am learning Linux</code></pre></li>
+  <li>Compare <code>ls</code> and <code>ls -l</code>. Same files, but the option <code>-l</code> (<em>long</em>) adds details: size, date, permissions. That is what options do.</li>
+  <li>Type <code>LS</code> on purpose. Read the error: <code>command not found</code>. Errors are normal, and they are information, not failure.</li>
+  <li>Press <kbd>↑</kbd> a few times to scroll back through what you typed. Then press <kbd>Ctrl</kbd>+<kbd>L</kbd>.</li>
+</ol>
+
+<h2>Practice: recall, don't reread</h2>
+
+<p>Answer from memory. Getting it wrong first and then right is <em>better</em> for long-term memory than reading the answer.</p>
+
+<div class="drill">
+  <p class="q">1. Print the folder you are currently in.</p>
+  <ul class="accept"><li>pwd</li></ul>
+  <p class="hint">Hint: three letters, "print working directory".</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. List the files in the current folder, with details (long format).</p>
+  <ul class="accept"><li>ls -l</li></ul>
+  <p class="hint">Hint: the list command plus the "long" option.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Print the text <code>Hello Linux</code> on the screen.</p>
+  <ul class="accept"><li>echo Hello Linux</li><li>echo "Hello Linux"</li></ul>
+  <p class="hint">Hint: the command that repeats what you say.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Show which user you are logged in as.</p>
+  <ul class="accept"><li>whoami</li><li>id -un</li></ul>
+  <p class="hint">Hint: it reads like a question: who am I?</p>
+</div>
+
+<div class="quiz">
+  <p class="q">5. In the prompt <code>you@kubuntu:~$</code>, what does <code>~</code> mean?</p>
+  <div class="options">
+    <button>The root directory</button>
+    <button data-correct>Your home directory</button>
+    <button>The previous directory</button>
+    <button>A temporary directory</button>
+  </div>
+  <p class="why"><code>~</code> is shorthand for your home directory, <code>/home/you</code>. The root directory is <code>/</code>; you'll meet it in Lesson 2.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">6. In <code>ls -l /etc</code>, which part is the <em>argument</em>?</p>
+  <div class="options">
+    <button>The ls part</button>
+    <button>The -l part</button>
+    <button data-correct>The /etc part</button>
+    <button>The spaces only</button>
+  </div>
+  <p class="why"><code>ls</code> is the command, <code>-l</code> is an option (it changes <em>how</em>), and <code>/etc</code> is the argument (<em>what</em> to list).</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. A command is running and won't stop. What do you press?</p>
+  <div class="options">
+    <button data-correct><kbd>Ctrl</kbd>+<kbd>C</kbd></button>
+    <button><kbd>Ctrl</kbd>+<kbd>S</kbd></button>
+    <button><kbd>Ctrl</kbd>+<kbd>X</kbd></button>
+    <button><kbd>Ctrl</kbd>+<kbd>Q</kbd></button>
+  </div>
+  <p class="why"><kbd>Ctrl</kbd>+<kbd>C</kbd> sends an "interrupt" to the running program. That's why copy in Konsole is <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> instead (Lesson 11).</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0001-your-first-commands">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> Read <a href="https://ubuntu.com/tutorials/command-line-for-beginners">"The Linux command line for beginners"</a> by Canonical, sections 1–3. It's written for Ubuntu, so it matches your Kubuntu machine exactly.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Stuck or curious?</strong> Ask your teacher (Claude). Open Claude Code in <code>~/Workspace/tech-knowledge/linux</code> and ask anything: "what does this error mean?", "why is it called bash?". No question is too small.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="../index.html">← Course home</a>
+  <a href="0002-moving-around.html">Lesson 2: Moving around →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

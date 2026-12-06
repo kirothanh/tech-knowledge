@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12 · Archives, downloads and networking | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 12 of 12 · about 25 minutes</p>
+  <h1>Archives, downloads and networking</h1>
+  <p class="lede">Pack and unpack <code>.tar.gz</code> and <code>.zip</code> files, download from the terminal, and check your network connection.</p>
+  <p class="mission">Mission link: backups, downloaded source code and "is my internet broken?" are everyday jobs. This lesson rounds out your toolkit.</p>
+</header>
+
+<main>
+
+<h2>Warm-up (mixed review)</h2>
+
+<div class="drill">
+  <p class="q">Search your command history for the last time you used <code>chmod</code>, as a list.</p>
+  <ul class="accept"><li>history | grep chmod</li></ul>
+  <p class="hint">Hint: Lesson 11 + Lesson 7.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Show the size of the folder <code>notes</code>.</p>
+  <ul class="accept"><li>du -sh notes</li><li>du -hs notes</li><li>du -h notes</li></ul>
+  <p class="hint">Hint: disk usage, summary, human-readable.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Make the folder <code>restore</code> and, only if that worked, move into it.</p>
+  <ul class="accept"><li>mkdir restore &amp;&amp; cd restore</li><li>mkdir -p restore &amp;&amp; cd restore</li><li>mkdir restore &amp;&amp; cd !$</li></ul>
+  <p class="hint">Hint: two commands joined with &amp;&amp;.</p>
+</div>
+
+<h2>Archives with <code>tar</code></h2>
+
+<p><code>tar</code> bundles many files into one archive; with <code>z</code> it also compresses it with gzip, giving the common <code>.tar.gz</code> (or <code>.tgz</code>) file (<a href="https://man7.org/linux/man-pages/man1/tar.1.html">tar(1)</a>). The option letters read like a sentence:</p>
+
+<table>
+  <tr><th>Letter</th><th>Meaning</th></tr>
+  <tr><td><code>c</code> / <code>x</code> / <code>t</code></td><td><strong>c</strong>reate / e<strong>x</strong>tract / lis<strong>t</strong> (pick exactly one)</td></tr>
+  <tr><td><code>z</code></td><td>compress or decompress with g<strong>z</strong>ip</td></tr>
+  <tr><td><code>f</code></td><td>the archive <strong>f</strong>ile name comes next (put it last in the bundle)</td></tr>
+  <tr><td><code>v</code></td><td><strong>v</strong>erbose: print each file name</td></tr>
+</table>
+
+<pre><code><span class="p">$ </span>tar -czf notes.tar.gz notes        <span class="c"># create notes.tar.gz from the notes folder</span>
+<span class="p">$ </span>tar -tzf notes.tar.gz              <span class="c"># list what's inside</span>
+<span class="p">$ </span>tar -xzf notes.tar.gz              <span class="c"># extract here</span>
+<span class="p">$ </span>tar -xzf notes.tar.gz -C restore   <span class="c"># extract into the folder restore</span></code></pre>
+
+<p class="note">Modern <code>tar</code> detects compression when extracting, so <code>tar -xf file.tar.xz</code> works for <code>.tar.gz</code>, <code>.tar.xz</code> and <code>.tar.bz2</code> alike. <code>tldr tar</code> is a great reminder.</p>
+
+<p><strong>Zip files</strong> (common when sharing with Windows users): <code>zip -r photos.zip photos</code> to create, <code>unzip -l photos.zip</code> to list, <code>unzip photos.zip</code> to extract.</p>
+
+<h2>Downloading</h2>
+
+<table>
+  <tr><th>Command</th><th>Does</th></tr>
+  <tr><td><code>wget URL</code></td><td>Download a file into the current folder.</td></tr>
+  <tr><td><code>curl -O URL</code></td><td>The same with curl (capital <strong>O</strong> = keep the remote file name).</td></tr>
+  <tr><td><code>curl URL</code></td><td>Print the response to the screen. Great for APIs and for piping.</td></tr>
+  <tr><td><code>curl -I URL</code></td><td>Only the HTTP headers. Is the site up? Where does it redirect?</td></tr>
+</table>
+
+<h2>Networking basics</h2>
+
+<table>
+  <tr><th>Command</th><th>Answers</th></tr>
+  <tr><td><code>ping -c 4 ubuntu.com</code></td><td>Can I reach this host, and how fast? (<code>-c 4</code> = stop after 4 tries; without it, stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.)</td></tr>
+  <tr><td><code>ip a</code></td><td>What are my network interfaces and IP addresses? (look for <code>inet</code>)</td></tr>
+  <tr><td><code>ip r</code></td><td>What's my default gateway (router)?</td></tr>
+  <tr><td><code>ss -tulpn</code></td><td>Which programs are listening on which ports?</td></tr>
+  <tr><td><code>ssh user@host</code></td><td>Log in to another computer's shell over the network. Everything in this course works there too.</td></tr>
+  <tr><td><code>scp file user@host:path</code></td><td>Copy a file to another computer over SSH.</td></tr>
+</table>
+
+<div class="callout tip">
+  <span class="label">Troubleshooting "no internet"</span>
+  <ol>
+    <li><code>ip a</code>: do I have an IP address at all?</li>
+    <li><code>ip r</code>, then ping the address after <code>default via</code> (e.g. <code>ping -c 3 192.168.1.1</code>): can I reach my router?</li>
+    <li><code>ping -c 3 1.1.1.1</code>: can I reach the internet by number?</li>
+    <li><code>ping -c 3 ubuntu.com</code>: does name lookup (DNS) work?</li>
+  </ol>
+  <p>The first step that fails tells you where the problem is.</p>
+</div>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Back up your notes and inspect the archive:
+<pre><code><span class="p">$ </span>cd ~/playground
+<span class="p">$ </span>tar -czvf notes-backup.tar.gz notes
+<span class="p">$ </span>ls -lh notes-backup.tar.gz
+<span class="p">$ </span>tar -tzf notes-backup.tar.gz</code></pre></li>
+  <li>Restore it into a separate folder:
+<pre><code><span class="p">$ </span>mkdir restore
+<span class="p">$ </span>tar -xzf notes-backup.tar.gz -C restore
+<span class="p">$ </span>ls -R restore</code></pre></li>
+  <li>Run the backup script from the sandbox. It uses the same <code>tar</code> command, and you know everything needed to read and run it:
+<pre><code><span class="p">$ </span>cat projects/scripts/backup.sh
+<span class="p">$ </span>chmod u+x projects/scripts/backup.sh
+<span class="p">$ </span>./projects/scripts/backup.sh
+<span class="p">$ </span>ls *.tar.gz</code></pre></li>
+  <li>Zip and unzip:
+<pre><code><span class="p">$ </span>zip -r photos.zip photos
+<span class="p">$ </span>unzip -l photos.zip</code></pre></li>
+  <li>Download a page and check a site's headers:
+<pre><code><span class="p">$ </span>wget -O cli-tutorial.html https://ubuntu.com/tutorials/command-line-for-beginners
+<span class="p">$ </span>ls -lh cli-tutorial.html
+<span class="p">$ </span>curl -I https://ubuntu.com</code></pre></li>
+  <li>Check your network:
+<pre><code><span class="p">$ </span>ip a
+<span class="p">$ </span>ip r
+<span class="p">$ </span>ping -c 4 ubuntu.com
+<span class="p">$ </span>ss -tulpn</code></pre></li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Create a gzip-compressed archive <code>notes.tar.gz</code> from the folder <code>notes</code>.</p>
+  <ul class="accept"><li>tar -czf notes.tar.gz notes</li><li>tar -czvf notes.tar.gz notes</li><li>tar czf notes.tar.gz notes</li><li>tar czvf notes.tar.gz notes</li><li>tar -zcf notes.tar.gz notes</li><li>tar -zcvf notes.tar.gz notes</li><li>tar -cvzf notes.tar.gz notes</li></ul>
+  <p class="hint">Hint: create + gzip + file. The file name comes right after <code>f</code>.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. List the contents of <code>notes.tar.gz</code> without extracting.</p>
+  <ul class="accept"><li>tar -tzf notes.tar.gz</li><li>tar -tf notes.tar.gz</li><li>tar tzf notes.tar.gz</li><li>tar tf notes.tar.gz</li><li>tar -tvf notes.tar.gz</li><li>tar -tzvf notes.tar.gz</li><li>tar -ztf notes.tar.gz</li></ul>
+  <p class="hint">Hint: the letter for lis<strong>t</strong>.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Extract <code>notes.tar.gz</code> into the current folder.</p>
+  <ul class="accept"><li>tar -xzf notes.tar.gz</li><li>tar -xf notes.tar.gz</li><li>tar xzf notes.tar.gz</li><li>tar xf notes.tar.gz</li><li>tar -xzvf notes.tar.gz</li><li>tar -xvf notes.tar.gz</li><li>tar -zxf notes.tar.gz</li><li>tar -zxvf notes.tar.gz</li><li>tar -xvzf notes.tar.gz</li></ul>
+  <p class="hint">Hint: e<strong>x</strong>tract.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Unpack <code>photos.zip</code>.</p>
+  <ul class="accept"><li>unzip photos.zip</li></ul>
+  <p class="hint">Hint: the opposite of zip.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Ping <code>ubuntu.com</code> exactly 4 times.</p>
+  <ul class="accept"><li>ping -c 4 ubuntu.com</li><li>ping -c4 ubuntu.com</li></ul>
+  <p class="hint">Hint: the option for <strong>c</strong>ount.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Show your network interfaces and IP addresses.</p>
+  <ul class="accept"><li>ip a</li><li>ip addr</li><li>ip address</li><li>ip addr show</li><li>ip address show</li><li>ip -c a</li></ul>
+  <p class="hint">Hint: two letters, then <code>a</code> for address.</p>
+</div>
+
+<div class="drill">
+  <p class="q">7. Download <code>https://example.com/data.csv</code>, keeping its file name.</p>
+  <ul class="accept"><li>wget https://example.com/data.csv</li><li>curl -O https://example.com/data.csv</li><li>curl -LO https://example.com/data.csv</li><li>curl -OL https://example.com/data.csv</li></ul>
+  <p class="hint">Hint: <code>wget URL</code>, or <code>curl</code> with a capital O.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. In <code>tar -czf backup.tar.gz docs</code>, what does <code>z</code> do?</p>
+  <div class="options">
+    <button>Zips the files into .zip</button>
+    <button data-correct>Compresses it with gzip</button>
+    <button>Zeroes out the old files</button>
+    <button>Shows the size of files</button>
+  </div>
+  <p class="why"><code>z</code> = gzip compression. Without it you'd get an uncompressed <code>.tar</code>. It isn't the <code>.zip</code> format; that's the separate <code>zip</code> command.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. <code>ping -c 3 1.1.1.1</code> works but <code>ping -c 3 ubuntu.com</code> fails. Most likely problem?</p>
+  <div class="options">
+    <button>The network cable is unplugged</button>
+    <button>The ubuntu.com servers are down</button>
+    <button>The ping command is not installed</button>
+    <button data-correct>Name lookup (DNS) is not working</button>
+  </div>
+  <p class="why">Reaching an IP address proves the connection works. Failing on a <em>name</em> means turning names into addresses (DNS) is broken.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">10. What does <code>ssh you@192.168.1.20</code> give you?</p>
+  <div class="options">
+    <button data-correct>A shell on that other computer</button>
+    <button>A copy of that computer's files</button>
+    <button>A shared view of its desktop</button>
+    <button>A speed test to that computer</button>
+  </div>
+  <p class="why">SSH (Secure Shell) opens an encrypted terminal session on another machine, so every command you've learned works there. Servers are run this way.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0012-archives-and-networking">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> The free book by William Shotts, <a href="https://linuxcommand.org/tlcl.php"><em>The Linux Command Line</em></a>, chapters "Networking" and "Archiving and Backup". It goes deeper into every topic in this course and is the natural next step.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Want to go further? Ask Claude for "Lesson 13". Natural next topics are shell scripting, SSH keys, and <code>systemctl</code> (managing services).</p>
+</div>
+
+<hr>
+
+<h2>You finished the course. What next?</h2>
+
+<ul>
+  <li><strong>Use it daily.</strong> For one week, do every file task in Konsole instead of Dolphin. That's where fluency comes from.</li>
+  <li><strong>Review with spacing.</strong> In a few days, redo only the <em>Practice</em> sections of Lessons 3, 6, 7 and 8, from memory. Then again a week later. Keep the <a href="../reference/commands-cheatsheet.html">cheat sheet</a> nearby.</li>
+  <li><strong>Play a game.</strong> <a href="https://overthewire.org/wargames/bandit/">OverTheWire: Bandit</a> is a free, famous puzzle game played entirely over SSH. Each level practises the commands from this course.</li>
+  <li><strong>Join a community.</strong> <a href="https://askubuntu.com/">Ask Ubuntu</a> for precise Q&amp;A, <a href="https://www.reddit.com/r/linux4noobs/">r/linux4noobs</a> for beginner-friendly help, and <a href="https://discuss.kde.org/">KDE Discuss</a> for Kubuntu desktop questions.</li>
+</ul>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0011-shell-productivity.html">← Lesson 11: Shell productivity</a>
+  <a href="../index.html">Course home →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

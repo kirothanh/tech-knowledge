@@ -1,0 +1,14 @@
+banana
+apple
+mango
+apple
+cherry
+banana
+apple
+durian
+mango
+banana
+apple
+lychee
+cherry
+apple

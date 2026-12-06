@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 · Installing software | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 9 of 12 · about 20 minutes</p>
+  <h1>Installing software</h1>
+  <p class="lede">Update your whole system, then search for, install and remove programs with <code>apt</code>, the tool behind Kubuntu's Discover app.</p>
+  <p class="mission">Mission link: almost every Linux tutorial starts with <code>sudo apt install …</code>. After this lesson you can follow them, and keep your Kubuntu up to date, in seconds.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Make <code>backup.sh</code> executable for its owner.</p>
+  <ul class="accept"><li>chmod u+x backup.sh</li><li>chmod +x backup.sh</li><li>chmod 755 backup.sh</li><li>chmod 744 backup.sh</li><li>chmod 700 backup.sh</li></ul>
+  <p class="hint">Hint: chmod with u, plus, x.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Show only the lines of <code>fruits.txt</code> that do <em>not</em> contain <code>apple</code>.</p>
+  <ul class="accept"><li>grep -v apple fruits.txt</li></ul>
+  <p class="hint">Hint: grep's invert option.</p>
+</div>
+
+<h2>Packages, repositories, and apt</h2>
+
+<ul>
+  <li>Software on Ubuntu comes in <strong>packages</strong>: a program plus information about what else it needs (its <em>dependencies</em>).</li>
+  <li>Packages are downloaded from <strong>repositories</strong>: trusted servers run by Ubuntu, listed in your system configuration.</li>
+  <li>A <strong>package manager</strong> downloads, installs, upgrades and removes packages, and handles dependencies for you. On Ubuntu it's <strong>APT</strong>, and you talk to it with the <code>apt</code> command. (<a href="https://documentation.ubuntu.com/server/how-to/software/package-management/">Ubuntu docs: Package management</a>)</li>
+</ul>
+
+<p><strong>Discover</strong>, Kubuntu's app store, is a graphical front-end to the same system. Install something in Discover and <code>apt</code> sees it, and vice versa.</p>
+
+<h2>The commands</h2>
+
+<table>
+  <tr><th>Command</th><th>Does</th></tr>
+  <tr><td><code>sudo apt update</code></td><td>Refresh the list of available packages and versions. Installs nothing.</td></tr>
+  <tr><td><code>apt list --upgradable</code></td><td>Show what has an update waiting.</td></tr>
+  <tr><td><code>sudo apt upgrade</code></td><td>Install all available updates.</td></tr>
+  <tr><td><code>apt search WORD</code></td><td>Find packages by name or description.</td></tr>
+  <tr><td><code>apt show PACKAGE</code></td><td>Details: description, version, size, dependencies.</td></tr>
+  <tr><td><code>sudo apt install PACKAGE</code></td><td>Install one or more packages (<code>-y</code> skips the "Do you want to continue?" question).</td></tr>
+  <tr><td><code>sudo apt remove PACKAGE</code></td><td>Uninstall (keeps system-wide config files; <code>purge</code> removes those too).</td></tr>
+  <tr><td><code>sudo apt autoremove</code></td><td>Remove dependencies nothing needs anymore.</td></tr>
+  <tr><td><code>apt list --installed</code></td><td>Everything installed. Pipe into <code>grep</code> to search it.</td></tr>
+  <tr><td><code>sudo apt install ./file.deb</code></td><td>Install a downloaded <code>.deb</code> file, dependencies included. Note the <code>./</code>.</td></tr>
+</table>
+
+<p>Changing the system needs <code>sudo</code>; just <em>looking</em> (<code>search</code>, <code>show</code>, <code>list</code>) doesn't.</p>
+
+<div class="callout tip">
+  <span class="label">The update routine</span>
+  <p><code>sudo apt update &amp;&amp; sudo apt upgrade</code>: first refresh the list, then upgrade. The <code>&amp;&amp;</code> means "run the second command only if the first succeeded" (Lesson 11). Run it every week or so.</p>
+</div>
+
+<p class="note"><code>apt</code> is designed for people at a keyboard. Its man page calls it "an end user interface" with options "better suited for interactive usage". In scripts and older tutorials you'll see <code>apt-get</code>, which does the same job with a stable output format. See <a href="https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html">apt(8)</a>.</p>
+
+<h2>Snap: the other package system</h2>
+
+<p>Ubuntu also uses <strong>snaps</strong>: self-contained packages that bring their own dependencies (Firefox on Kubuntu is usually a snap). <code>snap list</code> shows them, and <code>sudo snap install NAME</code> / <code>sudo snap remove NAME</code> manage them. When a program exists in both, either is fine for now. Discover shows you which one you're picking.</p>
+
+<div class="callout warn">
+  <span class="label">Stay safe</span>
+  <p>Install from the official repositories (or Discover) when you can. Be careful with tutorials that tell you to add third-party repositories or run <code>curl … | sudo bash</code>. That runs someone else's script as root. Ask your teacher first.</p>
+</div>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Refresh and look at waiting updates:
+<pre><code><span class="p">$ </span>sudo apt update
+<span class="p">$ </span>apt list --upgradable</code></pre></li>
+  <li>Install them. Read the summary apt prints, then answer <code>Y</code>:
+<pre><code><span class="p">$ </span>sudo apt upgrade</code></pre></li>
+  <li>Search and inspect before installing:
+<pre><code><span class="p">$ </span>apt search "disk usage"
+<span class="p">$ </span>apt show ncdu</code></pre></li>
+  <li>Install two useful tools: <code>ncdu</code> (interactive disk usage) and <code>tealdeer</code> (the <code>tldr</code> command from Lesson 5):
+<pre><code><span class="p">$ </span>sudo apt install ncdu tealdeer
+<span class="p">$ </span>tldr --update             <span class="c"># download the tldr pages once</span>
+<span class="p">$ </span>tldr tar
+<span class="p">$ </span>ncdu ~                    <span class="c"># arrows to move, q to quit</span></code></pre></li>
+  <li>Install something for fun, then remove it cleanly:
+<pre><code><span class="p">$ </span>sudo apt install cowsay
+<span class="p">$ </span>cowsay "I installed this from the terminal"
+<span class="p">$ </span>sudo apt remove cowsay
+<span class="p">$ </span>sudo apt autoremove</code></pre></li>
+  <li>Check what's installed: <code>apt list --installed | grep -i kde | head</code> and <code>snap list</code>.</li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Refresh the list of available packages.</p>
+  <ul class="accept"><li>sudo apt update</li><li>sudo apt-get update</li></ul>
+  <p class="hint">Hint: it changes system files, so it needs sudo.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Install the package <code>tree</code>.</p>
+  <ul class="accept"><li>sudo apt install tree</li><li>sudo apt install -y tree</li><li>sudo apt-get install tree</li></ul>
+  <p class="hint">Hint: sudo apt install NAME.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Search the repositories for <code>screenshot</code> tools.</p>
+  <ul class="accept"><li>apt search screenshot</li><li>apt-cache search screenshot</li></ul>
+  <p class="hint">Hint: searching doesn't need sudo.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Show the details of the package <code>htop</code>.</p>
+  <ul class="accept"><li>apt show htop</li><li>apt-cache show htop</li></ul>
+  <p class="hint">Hint: apt, then a verb meaning "display".</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Uninstall the package <code>cowsay</code>.</p>
+  <ul class="accept"><li>sudo apt remove cowsay</li><li>sudo apt purge cowsay</li><li>sudo apt-get remove cowsay</li><li>sudo apt remove -y cowsay</li></ul>
+  <p class="hint">Hint: the opposite of install.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Refresh the package list and, only if that worked, install all updates.</p>
+  <ul class="accept"><li>sudo apt update &amp;&amp; sudo apt upgrade</li><li>sudo apt update &amp;&amp; sudo apt upgrade -y</li><li>sudo apt update &amp;&amp; sudo apt full-upgrade</li></ul>
+  <p class="hint">Hint: two commands joined with <code>&amp;&amp;</code>.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. You ran <code>sudo apt update</code>. What changed on your system?</p>
+  <div class="options">
+    <button data-correct>Only the list of available packages</button>
+    <button>All programs were updated to new versions</button>
+    <button>The operating system moved to a new release</button>
+    <button>Old unused packages were removed from disk</button>
+  </div>
+  <p class="why"><code>update</code> only refreshes the package list. <code>upgrade</code> actually installs the new versions.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. <code>apt install htop</code> (without sudo) fails. Why?</p>
+  <div class="options">
+    <button>htop is not in the repositories</button>
+    <button>apt only works inside Discover</button>
+    <button data-correct>Installing changes system files</button>
+    <button>You must run apt update first</button>
+  </div>
+  <p class="why">Installing writes to system folders like <code>/usr/bin</code>, which only root may change. Read-only commands like <code>apt search</code> work without sudo.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. How do Discover and <code>apt</code> relate?</p>
+  <div class="options">
+    <button>They manage two separate sets of programs</button>
+    <button>Discover is only for snaps, apt for the rest</button>
+    <button>apt is an old tool that Discover replaced</button>
+    <button data-correct>Discover is a graphical front-end to them</button>
+  </div>
+  <p class="why">Discover uses the same package system (plus snaps). Anything installed in one shows up in the other.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0009-installing-software">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> Ubuntu's official guide, <a href="https://documentation.ubuntu.com/server/how-to/software/package-management/">Package management</a>. It's in the Server docs, but every <code>apt</code> command works the same on Kubuntu desktop. The full reference is <a href="https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html">apt(8)</a>.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Found a program you want, but the website offers a <code>.deb</code>, a snap, a Flatpak <em>and</em> an AppImage? Ask Claude which to choose on Kubuntu and why.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0008-permissions-and-sudo.html">← Lesson 8: Permissions and sudo</a>
+  <a href="0010-processes-and-system.html">Lesson 10: Processes and system health →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

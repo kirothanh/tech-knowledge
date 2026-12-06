@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 · Files and directories | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 3 of 12 · about 25 minutes</p>
+  <h1>Files and directories</h1>
+  <p class="lede">Create, copy, move, rename and delete files and folders. The five verbs of everyday file work.</p>
+  <p class="mission">Mission link: after this lesson you can do everything Dolphin's right-click menu does, and with wildcards, do it to 100 files as easily as one.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Go up one directory.</p>
+  <ul class="accept"><li>cd ..</li></ul>
+  <p class="hint">Hint: the parent directory has a two-character name.</p>
+</div>
+
+<div class="drill">
+  <p class="q">List all files, including hidden ones.</p>
+  <ul class="accept"><li>ls -a</li><li>ls -la</li><li>ls -lah</li><li>ls -A</li></ul>
+  <p class="hint">Hint: the option is the first letter of "all".</p>
+</div>
+
+<h2>The five verbs</h2>
+
+<table>
+  <tr><th>Command</th><th>Does</th><th>Example</th></tr>
+  <tr><td><code>mkdir</code></td><td><strong>m</strong>a<strong>k</strong>e a <strong>dir</strong>ectory</td><td><code>mkdir reports</code></td></tr>
+  <tr><td><code>touch</code></td><td>create an empty file (or update its date)</td><td><code>touch notes.txt</code></td></tr>
+  <tr><td><code>cp</code></td><td><strong>c</strong>o<strong>p</strong>y: <code>cp SOURCE DESTINATION</code></td><td><code>cp a.txt b.txt</code></td></tr>
+  <tr><td><code>mv</code></td><td><strong>m</strong>o<strong>v</strong>e, which is also how you <em>rename</em></td><td><code>mv old.txt new.txt</code></td></tr>
+  <tr><td><code>rm</code></td><td><strong>r</strong>e<strong>m</strong>ove (delete) a file</td><td><code>rm junk.txt</code></td></tr>
+</table>
+
+<p>Options you will use every day (<a href="https://linuxcommand.org/lc3_lts0050.php">LinuxCommand: Manipulating Files</a>):</p>
+
+<ul>
+  <li><code>mkdir -p a/b/c</code> creates the whole chain of <strong>p</strong>arent folders at once.</li>
+  <li><code>cp -r folder backup</code> copies a folder and everything in it (<strong>r</strong>ecursive). Without <code>-r</code>, <code>cp</code> refuses to copy folders.</li>
+  <li><code>rm -r folder</code> deletes a folder and its contents. (<code>rmdir</code> only deletes <em>empty</em> folders.)</li>
+  <li><code>-i</code> (<strong>i</strong>nteractive) on <code>cp</code>, <code>mv</code>, <code>rm</code> asks "are you sure?" before overwriting or deleting.</li>
+</ul>
+
+<p>If the destination of <code>cp</code> or <code>mv</code> is an existing folder, the file goes <em>into</em> it: <code>mv photo.jpg Pictures/</code>.</p>
+
+<div class="callout danger">
+  <span class="label">rm has no Trash</span>
+  <p>Files deleted with <code>rm</code> do <strong>not</strong> go to the Trash. They are gone. Habits that keep you safe:</p>
+  <ul>
+    <li>Run <code>ls</code> with the same pattern first to see exactly what would be deleted.</li>
+    <li>Use <code>rm -i</code> or <code>rm -ri</code> while learning.</li>
+    <li>Never paste an <code>rm -rf</code> command from the internet that you don't fully understand, and never put <code>sudo</code> in front of one casually.</li>
+  </ul>
+</div>
+
+<h2>Wildcards: many files at once</h2>
+
+<p>The shell expands these patterns into matching file names <em>before</em> the command runs:</p>
+
+<table>
+  <tr><th>Pattern</th><th>Matches</th><th>Example</th></tr>
+  <tr><td><code>*</code></td><td>any characters (including none)</td><td><code>ls *.jpg</code> → every .jpg</td></tr>
+  <tr><td><code>?</code></td><td>exactly one character</td><td><code>ls file?.txt</code> → file1.txt, fileA.txt</td></tr>
+  <tr><td><code>[abc]</code></td><td>one of the listed characters</td><td><code>ls [cd]*</code> → names starting with c or d</td></tr>
+</table>
+
+<p class="note">Want to see what a wildcard expands to? Put <code>echo</code> in front: <code>echo photos/*.png</code>. It prints the list without doing anything to the files.</p>
+
+<h2>Try it in Konsole: build your playground</h2>
+
+<ol class="steps">
+  <li>Copy the whole sandbox to your home folder. This is your copy, and it's safe to break:
+<pre><code><span class="p">$ </span>cp -r ~/Workspace/tech-knowledge/linux/practice/sandbox ~/playground
+<span class="p">$ </span>cd ~/playground
+<span class="p">$ </span>ls</code></pre></li>
+  <li>Make folders, including a nested one:
+<pre><code><span class="p">$ </span>mkdir reports
+<span class="p">$ </span>mkdir -p backup/2026/december
+<span class="p">$ </span>ls -R backup        <span class="c"># -R lists recursively</span></code></pre></li>
+  <li>Copy, then rename:
+<pre><code><span class="p">$ </span>cp fruits.txt backup/
+<span class="p">$ </span>mv backup/fruits.txt backup/fruits-old.txt
+<span class="p">$ </span>ls backup</code></pre></li>
+  <li>Use wildcards on the photos:
+<pre><code><span class="p">$ </span>ls photos/*.jpg
+<span class="p">$ </span>mkdir photos/png
+<span class="p">$ </span>mv photos/*.png photos/png/
+<span class="p">$ </span>ls -R photos</code></pre></li>
+  <li>Create and delete safely:
+<pre><code><span class="p">$ </span>touch draft.txt
+<span class="p">$ </span>rm -i draft.txt     <span class="c"># answer y</span>
+<span class="p">$ </span>rm -ri backup       <span class="c"># it asks about every item; answer y each time</span></code></pre></li>
+</ol>
+
+<div class="callout tip">
+  <span class="label">Broke something?</span>
+  <p>Good, that's what the playground is for. Reset it with <code>rm -r ~/playground</code> and repeat step 1.</p>
+</div>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Create a directory called <code>reports</code>.</p>
+  <ul class="accept"><li>mkdir reports</li></ul>
+  <p class="hint">Hint: "make directory", squashed into five letters.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Create the nested folders <code>a/b/c</code> in one command.</p>
+  <ul class="accept"><li>mkdir -p a/b/c</li></ul>
+  <p class="hint">Hint: <code>mkdir</code> needs the option that creates <strong>p</strong>arents.</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Make a copy of <code>fruits.txt</code> called <code>fruits.bak</code>.</p>
+  <ul class="accept"><li>cp fruits.txt fruits.bak</li><li>cp -i fruits.txt fruits.bak</li></ul>
+  <p class="hint">Hint: <code>cp SOURCE DESTINATION</code>.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Rename the folder <code>notes</code> to <code>my-notes</code>.</p>
+  <ul class="accept"><li>mv notes my-notes</li><li>mv -i notes my-notes</li></ul>
+  <p class="hint">Hint: there is no rename command. Renaming is moving.</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Copy the folder <code>projects</code> to <code>projects-backup</code>.</p>
+  <ul class="accept"><li>cp -r projects projects-backup</li><li>cp -R projects projects-backup</li><li>cp -a projects projects-backup</li></ul>
+  <p class="hint">Hint: folders need the recursive option.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Delete the folder <code>old</code> and everything inside it.</p>
+  <ul class="accept"><li>rm -r old</li><li>rm -ri old</li><li>rm -rf old</li><li>rm -R old</li></ul>
+  <p class="hint">Hint: <code>rm</code> plus recursive.</p>
+</div>
+
+<div class="drill">
+  <p class="q">7. List only the <code>.jpg</code> files in the <code>photos</code> folder.</p>
+  <ul class="accept"><li>ls photos/*.jpg</li></ul>
+  <p class="hint">Hint: the star wildcard, followed by the extension.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. You run <code>rm report.txt</code>. Where is the file now?</p>
+  <div class="options">
+    <button>In the desktop Trash folder</button>
+    <button>In the hidden .trash folder</button>
+    <button>In the /tmp folder until reboot</button>
+    <button data-correct>Gone; rm does not use Trash</button>
+  </div>
+  <p class="why"><code>rm</code> deletes immediately. Only file managers like Dolphin move things to the Trash.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. What does <code>mv draft.txt final.txt</code> do (in the same folder)?</p>
+  <div class="options">
+    <button data-correct>Renames draft.txt to final.txt</button>
+    <button>Copies draft.txt into final.txt</button>
+    <button>Merges the two files into one</button>
+    <button>Deletes final.txt, keeps draft.txt</button>
+  </div>
+  <p class="why">Moving a file to a new name in the same folder <em>is</em> renaming. (If <code>final.txt</code> already existed, it would be overwritten without asking, unless you add <code>-i</code>.)</p>
+</div>
+
+<div class="quiz">
+  <p class="q">10. <code>cp photos backup</code> prints <code>-r not specified; omitting directory 'photos'</code>. Why?</p>
+  <div class="options">
+    <button>The backup folder must exist first</button>
+    <button data-correct>Folders need cp -r to be copied</button>
+    <button>You need sudo to copy folders</button>
+    <button>The photos folder is not empty yet</button>
+  </div>
+  <p class="why">Copying a folder means copying everything inside it, recursively, so <code>cp</code> wants <code>-r</code> as confirmation.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0003-files-and-directories">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> William Shotts, <a href="https://linuxcommand.org/lc3_lts0050.php">LinuxCommand.org: Manipulating Files</a>, which covers wildcards, <code>cp</code>, <code>mv</code>, <code>rm</code> and <code>mkdir</code> with more examples. Also: Canonical's <a href="https://ubuntu.com/tutorials/command-line-for-beginners">command line tutorial</a>, section 4, "Creating folders and files".</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Unsure whether a command is safe to run? Paste it to Claude and ask "what will this do?" <em>before</em> you press <kbd>Enter</kbd>. That habit alone prevents most disasters.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0002-moving-around.html">← Lesson 2: Moving around</a>
+  <a href="0004-reading-and-editing-files.html">Lesson 4: Reading and editing files →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>

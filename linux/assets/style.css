@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Linux Command Line course: shared stylesheet
+   Every lesson and reference page links this file.
+   ========================================================================== */
+
+:root {
+  --paper: #fffff8;
+  --ink: #1d1d1b;
+  --muted: #6b6b63;
+  --rule: #e4e2d6;
+  --accent: #9c3b23;
+  --accent-soft: #f6ebe4;
+  --code-bg: #f2f0e6;
+  --term-bg: #1f2329;
+  --term-ink: #e6e6e1;
+  --term-prompt: #8fce7a;
+  --term-comment: #8a93a0;
+  --good: #2f7a3e;
+  --good-soft: #e5f2e5;
+  --bad: #a2322a;
+  --bad-soft: #f8e4e1;
+  --warn: #8a6100;
+  --warn-soft: #fbf1d8;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Hack", "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+
+body {
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  max-width: 44rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Typography -------------------------------------------------------- */
+
+h1, h2, h3 { font-weight: 400; line-height: 1.2; }
+h1 { font-size: 2.3rem; margin: 0.2rem 0 0.8rem; }
+h2 { font-size: 1.5rem; margin: 2.6rem 0 0.8rem; font-style: italic; }
+h3 { font-size: 1.15rem; margin: 1.8rem 0 0.5rem; }
+
+p, li { hyphens: auto; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+strong { font-weight: 600; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.lede { font-size: 1.2rem; color: #3a3a35; margin-top: 0; }
+
+.mission {
+  border-left: 3px solid var(--accent);
+  padding: 0.2rem 0 0.2rem 1rem;
+  color: #3a3a35;
+  font-style: italic;
+}
+
+/* ---- Top navigation ---------------------------------------------------- */
+
+nav.top {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.6rem;
+  margin-bottom: 2rem;
+}
+nav.top a { color: var(--muted); text-decoration: none; margin-right: 0.9rem; }
+nav.top a:hover { color: var(--accent); }
+
+/* ---- Code -------------------------------------------------------------- */
+
+code, kbd, pre { font-family: var(--mono); }
+
+code {
+  font-size: 0.84em;
+  background: var(--code-bg);
+  padding: 0.08em 0.32em;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--term-bg);
+  color: var(--term-ink);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+pre .p { color: var(--term-prompt); user-select: none; }   /* prompt "$ " */
+pre .c { color: var(--term-comment); font-style: italic; } /* comment */
+pre .o { color: #c9c9c2; }                                 /* output */
+
+kbd {
+  font-size: 0.78em;
+  background: #fff;
+  border: 1px solid #c9c6b8;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.05em 0.4em;
+  white-space: nowrap;
+}
+
+/* ---- Tables ------------------------------------------------------------ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.9rem;
+}
+th {
+  text-align: left;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.4rem 0.6rem 0.4rem 0;
+}
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  vertical-align: top;
+}
+td:first-child { white-space: nowrap; }
+
+/* ---- Margin notes (Tufte-style side notes on wide screens) ------------- */
+
+.note {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+  border-left: 2px solid var(--rule);
+  padding-left: 0.8rem;
+  margin: 1rem 0;
+}
+@media (min-width: 1520px) {
+  .note {
+    float: right;
+    clear: right;
+    width: 15rem;
+    margin: 0.2rem -18rem 1rem 0;
+  }
+}
+
+/* ---- Callouts ---------------------------------------------------------- */
+
+.callout {
+  border-radius: 6px;
+  padding: 0.8rem 1.1rem;
+  margin: 1.4rem 0;
+  font-size: 0.95rem;
+}
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout.tip { background: var(--good-soft); }
+.callout.warn { background: var(--warn-soft); }
+.callout.danger { background: var(--bad-soft); }
+.callout .label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.callout.tip .label { color: var(--good); }
+.callout.warn .label { color: var(--warn); }
+.callout.danger .label { color: var(--bad); }
+
+/* ---- Step lists (real-world practice in Konsole) ----------------------- */
+
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.4rem;
+  margin-bottom: 1rem;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.6rem;
+}
+ol.steps pre { margin: 0.5rem 0; }
+
+/* ---- Practice: quizzes (assets/course.js) ------------------------------ */
+
+.quiz, .drill {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+  background: #fff;
+}
+.quiz .q, .drill .q { margin: 0 0 0.7rem; font-weight: 600; }
+.quiz .options { display: grid; gap: 0.45rem; }
+.quiz .options button {
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #d6d3c4;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.quiz .options button:hover:not(:disabled) { border-color: var(--accent); }
+.quiz .options button:disabled { cursor: default; }
+.quiz .options button.right { background: var(--good-soft); border-color: var(--good); }
+.quiz .options button.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.quiz .why { display: none; font-size: 0.9rem; color: #3a3a35; margin: 0.8rem 0 0; }
+.quiz.answered .why { display: block; }
+
+.feedback { font-family: var(--sans); font-size: 0.82rem; font-weight: 600; margin: 0.7rem 0 0; }
+.feedback.ok { color: var(--good); }
+.feedback.no { color: var(--bad); }
+
+/* ---- Practice: command drills (assets/course.js) ----------------------- */
+
+.drill .accept { display: none; }
+.drill .hint { display: none; font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; }
+.drill.missed .hint { display: block; }
+.drill-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--term-bg);
+  border-radius: 6px;
+  padding: 0.35rem 0.4rem 0.35rem 0.8rem;
+}
+.drill-row .ps1 { font-family: var(--mono); color: var(--term-prompt); font-size: 0.85rem; }
+.drill-row input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--term-ink);
+  caret-color: var(--term-prompt);
+  padding: 0.35rem 0;
+}
+.drill-row button {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  background: #3a404a;
+  color: #fff;
+}
+.drill-row button:hover { background: var(--accent); }
+.drill.solved .drill-row { outline: 2px solid var(--good); }
+.drill.missed:not(.solved) .drill-row { outline: 2px solid var(--bad); }
+
+/* ---- Lesson footer boxes ----------------------------------------------- */
+
+.source, .ask {
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1.4rem 0;
+  font-size: 0.95rem;
+}
+.source { background: var(--accent-soft); }
+.ask { background: #eef1f6; }
+.source > :first-child, .ask > :first-child { margin-top: 0; }
+.source > :last-child, .ask > :last-child { margin-bottom: 0; }
+
+.score {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 2rem 0 0.6rem;
+}
+
+button.complete {
+  display: block;
+  margin: 0 auto 1rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--good);
+  background: #fff;
+  color: var(--good);
+  cursor: pointer;
+}
+button.complete.done { background: var(--good); color: #fff; }
+
+nav.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  margin-top: 2rem;
+}
+nav.lesson-nav a { text-decoration: none; }
+
+/* ---- Course index / reference pages ------------------------------------ */
+
+ol.lessons { list-style: none; padding: 0; counter-reset: l; }
+ol.lessons li {
+  counter-increment: l;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  gap: 0.2rem 0.6rem;
+  align-items: baseline;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+ol.lessons li::before {
+  content: counter(l, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+ol.lessons li a { font-size: 1.05rem; }
+ol.lessons li .desc { grid-column: 2; font-size: 0.85rem; color: var(--muted); }
+ol.lessons li .status {
+  grid-row: 1;
+  grid-column: 3;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--good);
+}
+
+.columns { columns: 2 18rem; column-gap: 2rem; }
+.columns > * { break-inside: avoid; }
+
+dl.glossary dt { font-weight: 600; margin-top: 1rem; }
+dl.glossary dd { margin: 0.15rem 0 0 0; }
+dl.glossary .avoid { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+/* ---- Reference sheet: dense two-column layout (cheat sheets) ---------- */
+
+body.wide { max-width: 68rem; }
+.sheet { columns: 2 30rem; column-gap: 2.5rem; }
+.sheet section { break-inside: avoid; margin-bottom: 1.4rem; }
+.sheet h2 { font-size: 1.15rem; margin: 0 0 0.3rem; }
+.sheet h2 a { font-family: var(--sans); font-style: normal; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; margin-left: 0.4rem; text-decoration: none; }
+.sheet table { margin: 0; font-size: 0.82rem; }
+.sheet td { padding: 0.28rem 0.6rem 0.28rem 0; }
+.sheet td:first-child { width: 46%; white-space: normal; }
+@media print { .sheet { columns: 2; column-gap: 1.2rem; } .sheet table { font-size: 8pt; } }
+
+/* ---- Print ------------------------------------------------------------- */
+
+@media print {
+  html { font-size: 11pt; }
+  body { max-width: none; padding: 0; background: #fff; }
+  nav.top, nav.lesson-nav, .drill-row, button.complete, .score { display: none; }
+  .quiz .why, .drill .hint { display: block; }
+  pre { background: #f4f4f4; color: #000; border: 1px solid #ccc; }
+  pre .p, pre .c, pre .o { color: #444; }
+  .note { float: none; width: auto; margin: 0.5rem 0; }
+  a { color: inherit; }
+  h2, h3 { break-after: avoid; }
+  table, pre, .callout, .quiz, .drill { break-inside: avoid; }
+}

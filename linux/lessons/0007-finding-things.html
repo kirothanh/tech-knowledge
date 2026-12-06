@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 · Finding things | Linux Command Line</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a href="../index.html">Linux Command Line</a>
+  <a href="../reference/commands-cheatsheet.html">Cheat sheet</a>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+
+<header>
+  <p class="kicker">Lesson 7 of 12 · about 20 minutes</p>
+  <h1>Finding things</h1>
+  <p class="lede"><code>grep</code> finds text <em>inside</em> files. <code>find</code> finds the files themselves. Together they find anything on your disk.</p>
+  <p class="mission">Mission link: "where is that file?" and "which log line says what went wrong?" are the two questions you'll ask most when fixing a Linux system.</p>
+</header>
+
+<main>
+
+<h2>Warm-up</h2>
+
+<div class="drill">
+  <p class="q">Append the word <code>hello</code> to <code>greetings.txt</code>.</p>
+  <ul class="accept"><li>echo hello &gt;&gt; greetings.txt</li></ul>
+  <p class="hint">Hint: echo, plus the redirection that does not overwrite.</p>
+</div>
+
+<div class="drill">
+  <p class="q">Show the 3 most common lines in <code>fruits.txt</code>, with counts, most common first.</p>
+  <ul class="accept"><li>sort fruits.txt | uniq -c | sort -rn | head -n 3</li><li>sort fruits.txt | uniq -c | sort -nr | head -n 3</li><li>sort fruits.txt | uniq -c | sort -rn | head -3</li><li>sort fruits.txt | uniq -c | sort -nr | head -3</li><li>sort fruits.txt | uniq -c | sort -r | head -n 3</li><li>sort fruits.txt | uniq -c | sort -r | head -3</li></ul>
+  <p class="hint">Hint: sort → uniq -c → sort again (numeric, reverse) → head.</p>
+</div>
+
+<h2><code>grep</code>: search inside files</h2>
+
+<pre><code><span class="p">$ </span>grep PATTERN FILE...</code></pre>
+
+<p><code>grep</code> prints every line that contains the pattern. Its most useful options (<a href="https://man7.org/linux/man-pages/man1/grep.1.html">grep(1)</a>):</p>
+
+<table>
+  <tr><th>Option</th><th>Effect</th></tr>
+  <tr><td><code>-i</code></td><td><strong>i</strong>gnore case: <code>error</code> matches ERROR, Error…</td></tr>
+  <tr><td><code>-n</code></td><td>show line <strong>n</strong>umbers</td></tr>
+  <tr><td><code>-c</code></td><td><strong>c</strong>ount matching lines instead of printing them</td></tr>
+  <tr><td><code>-v</code></td><td>in<strong>v</strong>ert: lines that do <em>not</em> match</td></tr>
+  <tr><td><code>-r</code></td><td><strong>r</strong>ecursive: search every file in a folder and its subfolders</td></tr>
+  <tr><td><code>-w</code></td><td>match whole <strong>w</strong>ords only (<code>cat</code> but not <code>category</code>)</td></tr>
+  <tr><td><code>-l</code></td><td>just <strong>l</strong>ist the names of files that match</td></tr>
+</table>
+
+<p>grep shines at the end of a pipe: <code>history | grep apt</code>, <code>ls /usr/bin | grep zip</code>.</p>
+
+<p class="note">PATTERN is actually a <em>regular expression</em>: <code>^ERROR</code> means "starts with ERROR", <code>txt$</code> means "ends with txt". Plain words work fine to start with.</p>
+
+<h2><code>find</code>: search for files</h2>
+
+<pre><code><span class="p">$ </span>find WHERE CONDITIONS</code></pre>
+
+<table>
+  <tr><th>Condition</th><th>Finds</th></tr>
+  <tr><td><code>-name "*.txt"</code></td><td>names matching a pattern (<code>-iname</code> ignores case)</td></tr>
+  <tr><td><code>-type f</code> / <code>-type d</code></td><td>only <strong>f</strong>iles / only <strong>d</strong>irectories</td></tr>
+  <tr><td><code>-size +100M</code></td><td>bigger than 100 MB (<code>-size -1k</code>: smaller than 1 KB)</td></tr>
+  <tr><td><code>-mtime -7</code></td><td>modified in the last 7 days</td></tr>
+  <tr><td><code>-empty</code></td><td>empty files or folders</td></tr>
+</table>
+
+<p>Conditions combine with "and": <code>find ~ -type f -name "*.pdf"</code>. Note that <code>find</code>'s options are words with a <em>single</em> dash, unlike most commands. (<a href="https://man7.org/linux/man-pages/man1/find.1.html">find(1)</a>)</p>
+
+<div class="callout warn">
+  <span class="label">Quote the pattern</span>
+  <p>Write <code>find . -name "*.txt"</code>, not <code>find . -name *.txt</code>. Without quotes the shell expands <code>*.txt</code> into the names in your <em>current</em> folder before <code>find</code> runs, and you get wrong results or an error.</p>
+</div>
+
+<div class="callout tip">
+  <span class="label">Searching big places</span>
+  <p><code>find /</code> walks the whole system and will print many "Permission denied" lines. Hide them with what you learned last lesson: <code>find / -name "*.conf" 2&gt; /dev/null</code>. For instant name searches, Kubuntu also has <code>locate filename</code>, which uses a pre-built index.</p>
+</div>
+
+<h2>Try it in Konsole</h2>
+
+<ol class="steps">
+  <li>Search the log:
+<pre><code><span class="p">$ </span>cd ~/playground
+<span class="p">$ </span>grep ERROR server.log
+<span class="p">$ </span>grep -c ERROR server.log
+<span class="p">$ </span>grep -n WARN server.log
+<span class="p">$ </span>grep -i "database" server.log
+<span class="p">$ </span>grep -v INFO server.log        <span class="c"># everything except INFO</span></code></pre></li>
+  <li>Search every file under the current folder:
+<pre><code><span class="p">$ </span>grep -rn TODO .
+<span class="o">./notes/ideas.md:4:- TODO: make an alias for updating the system
+./notes/todo.txt:2:- TODO: learn how to use nano
+...</span></code></pre></li>
+  <li>Find files by name and type:
+<pre><code><span class="p">$ </span>find . -name "*.jpg"
+<span class="p">$ </span>find . -type d
+<span class="p">$ </span>find . -type f -empty
+<span class="p">$ </span>find . -name "*.sh"</code></pre></li>
+  <li>Search your real home folder for PDFs, hiding errors:
+<pre><code><span class="p">$ </span>find ~ -iname "*.pdf" 2&gt; /dev/null | head</code></pre></li>
+  <li>Combine with pipes: how many ERROR lines mention the database?
+<pre><code><span class="p">$ </span>grep ERROR server.log | grep -c -i database</code></pre></li>
+</ol>
+
+<h2>Practice</h2>
+
+<div class="drill">
+  <p class="q">1. Print every line of <code>server.log</code> that contains <code>ERROR</code>.</p>
+  <ul class="accept"><li>grep ERROR server.log</li><li>grep -w ERROR server.log</li></ul>
+  <p class="hint">Hint: grep PATTERN FILE.</p>
+</div>
+
+<div class="drill">
+  <p class="q">2. Count how many lines of <code>server.log</code> contain <code>ERROR</code>.</p>
+  <ul class="accept"><li>grep -c ERROR server.log</li><li>grep ERROR server.log | wc -l</li></ul>
+  <p class="hint">Hint: grep has a <strong>c</strong>ount option (or pipe into <code>wc -l</code>).</p>
+</div>
+
+<div class="drill">
+  <p class="q">3. Find <code>error</code> in <code>server.log</code> regardless of upper/lower case.</p>
+  <ul class="accept"><li>grep -i error server.log</li><li>grep -i ERROR server.log</li><li>grep -i Error server.log</li></ul>
+  <p class="hint">Hint: <strong>i</strong>gnore case.</p>
+</div>
+
+<div class="drill">
+  <p class="q">4. Search for <code>TODO</code> in all files under the current directory.</p>
+  <ul class="accept"><li>grep -r TODO .</li><li>grep -rn TODO .</li><li>grep -R TODO .</li><li>grep -r TODO</li><li>grep -rn TODO</li><li>grep -Rn TODO .</li></ul>
+  <p class="hint">Hint: <strong>r</strong>ecursive, and <code>.</code> means "here".</p>
+</div>
+
+<div class="drill">
+  <p class="q">5. Find all files ending in <code>.txt</code> under the current directory.</p>
+  <ul class="accept"><li>find . -name "*.txt"</li><li>find . -type f -name "*.txt"</li><li>find . -name "*.txt" -type f</li><li>find -name "*.txt"</li><li>find . -iname "*.txt"</li></ul>
+  <p class="hint">Hint: find WHERE -name "PATTERN". Remember the quotes.</p>
+</div>
+
+<div class="drill">
+  <p class="q">6. Find all directories under the current directory.</p>
+  <ul class="accept"><li>find . -type d</li><li>find -type d</li></ul>
+  <p class="hint">Hint: the type of a directory is <code>d</code>.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">7. What does <code>grep -v INFO server.log</code> print?</p>
+  <div class="options">
+    <button>Only the lines that contain INFO</button>
+    <button data-correct>Every line that lacks the word INFO</button>
+    <button>The number of lines that say INFO</button>
+    <button>The INFO lines with line numbers</button>
+  </div>
+  <p class="why"><code>-v</code> inverts the match. Handy for hiding noise, e.g. everything that isn't routine INFO.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">8. Why write <code>find . -name "*.txt"</code> with quotes?</p>
+  <div class="options">
+    <button>find needs quotes around all its options</button>
+    <button>Quotes make the search ignore letter case</button>
+    <button data-correct>So the shell doesn't expand the star first</button>
+    <button>Without them find searches the whole disk</button>
+  </div>
+  <p class="why">Unquoted wildcards are expanded by the shell before the command runs. Quoting passes <code>*.txt</code> to <code>find</code> unchanged, so <code>find</code> applies it in every folder.</p>
+</div>
+
+<div class="quiz">
+  <p class="q">9. You want text <em>inside</em> files. You don't care about names. Which tool?</p>
+  <div class="options">
+    <button data-correct>grep</button>
+    <button>find</button>
+    <button>file</button>
+    <button>less</button>
+  </div>
+  <p class="why"><code>grep</code> searches content; <code>find</code> searches names, types, sizes and dates.</p>
+</div>
+
+<p class="score"></p>
+<button class="complete" data-lesson="0007-finding-things">Mark lesson complete</button>
+
+<div class="source">
+  <p><strong>Primary source.</strong> MIT's <a href="https://missing.csail.mit.edu/2020/shell-tools/">Missing Semester: Shell Tools and Scripting</a>, section "Finding files" and the parts on <code>grep</code>. For every option, the man pages: <a href="https://man7.org/linux/man-pages/man1/grep.1.html">grep(1)</a>, <a href="https://man7.org/linux/man-pages/man1/find.1.html">find(1)</a>.</p>
+</div>
+
+<div class="ask">
+  <p><strong>Ask your teacher.</strong> Curious about regular expressions (<code>^</code>, <code>$</code>, <code>.*</code>)? Ask Claude for three small exercises on <code>server.log</code>. They pay off far beyond grep.</p>
+</div>
+
+</main>
+
+<nav class="lesson-nav">
+  <a href="0006-pipes-and-redirection.html">← Lesson 6: Pipes and redirection</a>
+  <a href="0008-permissions-and-sudo.html">Lesson 8: Permissions and sudo →</a>
+</nav>
+
+<script src="../assets/course.js"></script>
+</body>
+</html>
